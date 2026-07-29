@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JovaAI Agent 竞品基础信息简报｜老板版</title>
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --navy:#0f172a;
+    --navy2:#1e3a5f;
+    --sky:#3b82f6;
+    --text:#334155;
+    --sub:#475569;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --soft:#f8fafc;
+    --soft-blue:#eff6ff;
+    --green:#166534;
+    --green-bg:#dcfce7;
+    --amber:#b45309;
+    --amber-bg:#fef3c7;
+    --red:#b91c1c;
+    --red-bg:#fee2e2;
+    --purple:#6d28d9;
+    --purple-bg:#ede9fe;
+    --white:#ffffff;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:#eef2f7;
+    color:var(--text);
+    font-family:
+      Inter,
+      "PingFang SC",
+      "Microsoft YaHei",
+      "Noto Sans CJK SC",
+      Arial,
+      sans-serif;
+    line-height:1.7;
+  }
+
+  a{
+    color:var(--blue);
+    text-decoration:none;
+    overflow-wrap:anywhere;
+  }
+  a:hover{text-decoration:underline}
+
+  .page{
+    max-width:1180px;
+    margin:28px auto;
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:0 10px 28px rgba(15,23,42,.07);
+    padding:44px 50px 50px;
+  }
+
+  .cover{
+    min-height:650px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .cover::after{
+    content:"";
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#dbeafe,#eff6ff);
+    position:absolute;
+    right:-120px;
+    top:-90px;
+    z-index:0;
+  }
+
+  .cover > *{position:relative;z-index:1}
+
+  .section-no{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    background:var(--blue);
+    color:#fff;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:16px;
+  }
+
+  h1{
+    font-size:38px;
+    line-height:1.25;
+    color:var(--navy);
+    margin:5px 0 16px;
+    letter-spacing:-.6px;
+  }
+
+  h2{
+    color:var(--navy);
+    font-size:28px;
+    margin:0 0 22px;
+    line-height:1.35;
+  }
+
+  h3{
+    color:var(--navy2);
+    font-size:20px;
+    margin:26px 0 12px;
+  }
+
+  h4{
+    color:var(--navy);
+    margin:0 0 8px;
+    font-size:17px;
+  }
+
+  .subtitle{
+    font-size:19px;
+    color:var(--sub);
+    max-width:850px;
+  }
+
+  .meta{
+    margin-top:35px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .eyebrow{
+    color:var(--blue);
+    font-weight:800;
+    letter-spacing:.08em;
+    font-size:12px;
+    text-transform:uppercase;
+  }
+
+  .insight{
+    border-left:5px solid var(--blue);
+    background:var(--soft-blue);
+    padding:20px 24px;
+    border-radius:8px;
+    margin:20px 0 28px;
+  }
+
+  .insight strong{color:var(--navy)}
+
+  .summary-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin:24px 0;
+  }
+
+  .metric{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px;
+    background:#fff;
+  }
+
+  .metric .num{
+    font-size:31px;
+    font-weight:850;
+    color:var(--blue);
+    line-height:1;
+    margin-bottom:8px;
+  }
+
+  .metric .label{
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:8px 0 12px;
+  }
+
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 9px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:800;
+  }
+
+  .core{background:#dbeafe;color:#1d4ed8}
+  .boundary{background:var(--amber-bg);color:var(--amber)}
+  .reference{background:#eef2f7;color:#475569}
+  .watch{background:var(--purple-bg);color:var(--purple)}
+  .cn{background:#e0f2fe;color:#0369a1}
+  .global{background:#ecfdf5;color:#047857}
+  .commercial{background:var(--green-bg);color:var(--green)}
+  .early{background:var(--amber-bg);color:var(--amber)}
+  .dev{background:#dbeafe;color:#1d4ed8}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:16px 0 28px;
+    font-size:13px;
+  }
+
+  th{
+    background:var(--navy);
+    color:#fff;
+    text-align:left;
+    padding:11px 10px;
+    border:1px solid #243247;
+    vertical-align:top;
+  }
+
+  td{
+    padding:11px 10px;
+    border:1px solid var(--line);
+    vertical-align:top;
+  }
+
+  tbody tr:nth-child(even){background:var(--soft)}
+
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+
+  .card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+    padding:21px;
+    break-inside:avoid;
+  }
+
+  .card.featured{
+    border-top:4px solid var(--blue);
+  }
+
+  .card-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:4px;
+  }
+
+  .card-title{
+    font-size:21px;
+    font-weight:850;
+    color:var(--navy);
+    line-height:1.25;
+  }
+
+  .region{
+    color:var(--muted);
+    font-size:12px;
+    white-space:nowrap;
+  }
+
+  .facts{
+    display:grid;
+    grid-template-columns:125px 1fr;
+    border-top:1px solid var(--line);
+    margin-top:14px;
+    font-size:12.5px;
+  }
+
+  .facts div{
+    padding:8px 5px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .facts .k{
+    color:var(--muted);
+    font-weight:700;
+  }
+
+  .facts .v{
+    color:var(--text);
+  }
+
+  .entry{
+    background:var(--soft-blue);
+    color:var(--navy);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:13px;
+    margin-top:13px;
+    font-weight:700;
+  }
+
+  .products{
+    margin:13px 0 0;
+    padding:0;
+    list-style:none;
+  }
+
+  .products li{
+    margin:6px 0;
+    padding-left:15px;
+    position:relative;
+    font-size:13px;
+  }
+
+  .products li::before{
+    content:"•";
+    position:absolute;
+    left:0;
+    color:var(--blue);
+    font-weight:900;
+  }
+
+  .linkrow{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+
+  .btn{
+    display:inline-block;
+    border:1px solid #bfdbfe;
+    color:#1d4ed8;
+    background:#eff6ff;
+    border-radius:7px;
+    padding:6px 9px;
+    font-size:11.5px;
+    font-weight:750;
+  }
+
+  .stars{
+    color:#f59e0b;
+    font-size:14px;
+    letter-spacing:1px;
+  }
+
+  .matrix td:first-child{
+    font-weight:800;
+    color:var(--navy);
+  }
+
+  .score{
+    text-align:center;
+    font-weight:800;
+  }
+
+  .yes{color:var(--green)}
+  .mid{color:var(--amber)}
+  .low{color:#94a3b8}
+
+  .note{
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .source-list{
+    columns:2;
+    column-gap:34px;
+    padding-left:22px;
+    font-size:12.5px;
+  }
+
+  .source-list li{
+    margin-bottom:12px;
+    break-inside:avoid;
+  }
+
+  .footer-note{
+    border-top:1px solid var(--line);
+    margin-top:30px;
+    padding-top:18px;
+    color:var(--muted);
+    font-size:11.5px;
+  }
+
+  .risk{
+    color:var(--red);
+    font-weight:800;
+  }
+
+  .good{
+    color:var(--green);
+    font-weight:800;
+  }
+
+  .toc{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 18px;
+    margin-top:26px;
+    font-size:14px;
+  }
+
+  .toc a{
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+  }
+
+  @media(max-width:800px){
+    .page{margin:0;padding:28px 20px;border-radius:0}
+    .cards,.summary-grid{grid-template-columns:1fr}
+    .facts{grid-template-columns:110px 1fr}
+    .source-list{columns:1}
+    h1{font-size:31px}
+  }
+
+  @media print{
+    body{background:#fff}
+    .page{
+      box-shadow:none;
+      margin:0 auto;
+      page-break-after:always;
+    }
+    a{color:inherit}
+  }
+</style>
+</head>
+
+<body>
+
+<section class="page cover" id="cover">
+  <div class="eyebrow">Competitive Intelligence · Agent / AI Workforce</div>
+  <div class="section-no">01</div>
+  <h1>JovaAI Agent 竞品基础信息简报</h1>
+  <div class="subtitle">
+    聚焦企业 Agent、AI Employee、AI Workforce、Multi-Agent 与专业岗位智能体。
+    本报告只呈现竞品基础信息与市场入口，不展开 JovaAI 增长路线或战略复制方案。
+  </div>
+
+  <div class="summary-grid">
+    <div class="metric">
+      <div class="num">16</div>
+      <div class="label">纳入观察的公司 / 项目</div>
+    </div>
+    <div class="metric">
+      <div class="num">6</div>
+      <div class="label">核心新锐</div>
+    </div>
+    <div class="metric">
+      <div class="num">4</div>
+      <div class="label">主要进入路径</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    研究口径：优先关注 2023 年 7 月后成立或产品公开的新锐团队；成立更早但高度相关者作为参考竞品。<br>
+    更新时间：2026 年 7 月
+  </div>
+</section>
+
+<section class="page" id="summary">
+  <div class="section-no">02</div>
+  <h2>核心结论</h2>
+
+  <div class="insight">
+    <strong>市场并未形成单一路径。</strong>
+    当前 Agent 创业公司大体沿四类入口进入企业：
+    <strong>岗位型 AI 员工、业务场景型 Agent、Agent 开发/编排平台、AI 原生开发基础设施。</strong>
+    “AI Employee / AI Workforce”正在从营销概念逐渐演变为明确产品形态。
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>竞争方向</th>
+        <th>代表公司</th>
+        <th>首次接触入口</th>
+        <th>产品形态</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>岗位型 AI 员工</td>
+        <td>Ema、11x、Cognition、Lindy</td>
+        <td>销售 / 研发 / 办公岗位</td>
+        <td>数字员工 / 专业岗位 Agent</td>
+      </tr>
+      <tr>
+        <td>企业流程 Agent</td>
+        <td>Sierra、Decagon、Maven AGI、Maisa AI</td>
+        <td>客服 / CX / 高价值流程</td>
+        <td>可执行企业业务动作的 Agent</td>
+      </tr>
+      <tr>
+        <td>Agent 平台</td>
+        <td>BetterYeah、AutoAgents、澜码、Relevance AI</td>
+        <td>企业 Agent 搭建与治理</td>
+        <td>Builder + Workflow + Knowledge + Governance</td>
+      </tr>
+      <tr>
+        <td>Multi-Agent / 开发基础设施</td>
+        <td>CrewAI、跨赴科技、/dev/agents</td>
+        <td>开发者 / 应用构建</td>
+        <td>编排框架、AI 原生应用与 Agent OS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <strong>最值得持续关注的相邻形态：</strong>
+    Ema、Relevance AI 与 AutoAgents 更接近“AI 员工 / 智能体团队”叙事；
+    CrewAI、跨赴科技代表多智能体开发基础设施；
+    Sierra、Decagon 则展示了 Agent 如何从单一高价值企业场景率先形成商业化。
+  </div>
+</section>
+
+<section class="page" id="landscape">
+  <div class="section-no">03</div>
+  <h2>竞争格局地图</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>层级</th>
+        <th>中国</th>
+        <th>海外</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag core">核心新锐</span></td>
+        <td>元理智能、跨赴科技</td>
+        <td>Ema、11x、CrewAI、Maisa AI</td>
+      </tr>
+      <tr>
+        <td><span class="tag boundary">边界案例</span></td>
+        <td>AutoAgents</td>
+        <td>部分成立时间公开口径不一的团队</td>
+      </tr>
+      <tr>
+        <td><span class="tag reference">高价值参考</span></td>
+        <td>BetterYeah、澜码科技</td>
+        <td>Sierra、Decagon、Maven AGI、Cognition、Lindy、Relevance AI</td>
+      </tr>
+      <tr>
+        <td><span class="tag watch">观察池</span></td>
+        <td>—</td>
+        <td>/dev/agents</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    注：分类依据不仅是公司注册时间，也考虑产品首次公开时间与当前业务相关性。
+    对公开成立时间存在冲突的公司，不强行归入严格“三年新锐”核心池。
+  </div>
+</section>
+
+<section class="page" id="quicklinks">
+  <div class="section-no">04</div>
+  <h2>竞品入口速查表</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>公司</th>
+        <th>成立 / 公开时间</th>
+        <th>主产品</th>
+        <th>首次接触入口</th>
+        <th>官方 / 公开入口</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>BetterYeah</td>
+        <td>公司：2021<br>Agent 产品：2023 后</td>
+        <td><a href="https://www.betteryeah.com/" target="_blank">BetterYeah AI</a></td>
+        <td>企业 Agent 搭建</td>
+        <td><a href="https://ai-docs.betteryeah.com/" target="_blank">官方文档 ↗</a></td>
+      </tr>
+      <tr>
+        <td>元理智能</td>
+        <td>公司：2025 年公开报道</td>
+        <td><a href="https://36kr.com/p/3522626364676485" target="_blank">企业智能体产品 / 公开介绍</a></td>
+        <td>企业智能化 / Agent</td>
+        <td><a href="https://36kr.com/p/3522626364676485" target="_blank">36氪公开入口 ↗</a></td>
+      </tr>
+      <tr>
+        <td>跨赴科技</td>
+        <td>产品：2024–2025 公开推进</td>
+        <td>
+          <a href="https://www.kuafuai.net/" target="_blank">码上飞</a><br>
+          <a href="https://github.com/kuafuai/aipexbase" target="_blank">AiPexBase</a>
+        </td>
+        <td>AI 应用开发</td>
+        <td><a href="https://www.kuafuai.net/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>AutoAgents</td>
+        <td>公司：2023-06</td>
+        <td><a href="https://autoagents.ai/" target="_blank">灵搭 / 元知 / 袋袋</a></td>
+        <td>企业数字劳动力</td>
+        <td><a href="https://autoagents.ai/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>澜码科技</td>
+        <td>公司：2023-02<br>AskXBOT：2023 后</td>
+        <td><a href="https://www.xbotspace.com/product" target="_blank">AskXBOT</a></td>
+        <td>知识 / 流程 Agent</td>
+        <td><a href="https://www.xbotspace.com/" target="_blank">官网 ↗</a></td>
+      </tr>
+
+      <tr>
+        <td>Ema</td>
+        <td>公司：2023<br>公开发布：2024-03</td>
+        <td><a href="https://www.ema.co/" target="_blank">Universal AI Employee</a></td>
+        <td>企业 AI 员工</td>
+        <td><a href="https://www.ema.co/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>11x</td>
+        <td>成立：2022/2023 公开口径不一</td>
+        <td>
+          <a href="https://www.11x.ai/worker/alice" target="_blank">Alice</a><br>
+          <a href="https://www.11x.ai/" target="_blank">Julian</a>
+        </td>
+        <td>销售团队 / SDR</td>
+        <td><a href="https://www.11x.ai/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>CrewAI</td>
+        <td>项目：2023 起公开</td>
+        <td><a href="https://www.crewai.com/" target="_blank">CrewAI Platform</a></td>
+        <td>开发者 / Multi-Agent</td>
+        <td><a href="https://github.com/crewAIInc/crewAI" target="_blank">GitHub ↗</a></td>
+      </tr>
+      <tr>
+        <td>Maisa AI</td>
+        <td>公司 / 产品：2024 起公开</td>
+        <td><a href="https://maisa.ai/" target="_blank">Digital Workers / Maisa Studio</a></td>
+        <td>复杂知识流程</td>
+        <td><a href="https://maisa.ai/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>Sierra</td>
+        <td>公司：2023<br>平台公开：2024</td>
+        <td><a href="https://sierra.ai/" target="_blank">Sierra Agent Platform</a></td>
+        <td>客户服务 / CX</td>
+        <td><a href="https://sierra.ai/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>Decagon</td>
+        <td>公司：2023<br>公开：2024</td>
+        <td><a href="https://decagon.ai/" target="_blank">CX AI Agents</a></td>
+        <td>客户支持</td>
+        <td><a href="https://decagon.ai/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>Maven AGI</td>
+        <td>公司：2023</td>
+        <td><a href="https://www.mavenagi.com/" target="_blank">Maven AI Agents</a></td>
+        <td>CX / 企业服务</td>
+        <td><a href="https://www.mavenagi.com/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>Cognition</td>
+        <td>公司：2023<br>Devin：2024-03</td>
+        <td><a href="https://devin.ai/" target="_blank">Devin</a></td>
+        <td>软件研发</td>
+        <td><a href="https://www.cognition.ai/" target="_blank">公司官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>Lindy</td>
+        <td>约 2023 起公开</td>
+        <td><a href="https://www.lindy.ai/" target="_blank">Lindy AI Agents</a></td>
+        <td>办公 / 团队效率</td>
+        <td><a href="https://www.lindy.ai/" target="_blank">官网 ↗</a></td>
+      </tr>
+      <tr>
+        <td>Relevance AI</td>
+        <td>公司：2020<br>Agent 转向：2023 后</td>
+        <td><a href="https://relevanceai.com/" target="_blank">AI Workforce / Agent Builder</a></td>
+        <td>AI Workforce</td>
+        <td><a href="https://relevanceai.com/docs/" target="_blank">Docs ↗</a></td>
+      </tr>
+      <tr>
+        <td>/dev/agents</td>
+        <td>公开时间：待核</td>
+        <td><a href="https://www.linkedin.com/company/dev-agents" target="_blank">Agent OS / Infrastructure 方向</a></td>
+        <td>Agent 基础设施</td>
+        <td><a href="https://www.linkedin.com/company/dev-agents" target="_blank">LinkedIn ↗</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="china">
+  <div class="section-no">05</div>
+  <h2>中国竞品</h2>
+
+  <div class="cards">
+
+    <div class="card featured">
+      <div class="card-head">
+        <div>
+          <div class="card-title">元理智能</div>
+          <div class="tags">
+            <span class="tag core">核心新锐</span>
+            <span class="tag cn">中国</span>
+            <span class="tag early">早期验证</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">2025 年公开报道口径<sup><a href="#s5">[5]</a></sup></div>
+        <div class="k">产品首次公开</div><div class="v">2025 年公开进入企业 Agent 视野</div>
+        <div class="k">定位</div><div class="v">企业智能体 / 企业 AI 应用</div>
+        <div class="k">成熟度</div><div class="v">早期市场验证阶段</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：企业 AI 应用与智能体落地</div>
+      <ul class="products">
+        <li><a href="https://36kr.com/p/3522626364676485" target="_blank">产品 / 公司公开介绍</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://36kr.com/p/3522626364676485" target="_blank">36氪公开报道</a>
+      </div>
+      <p class="note">官方独立产品入口未稳定确认，因此老板版使用公开媒体入口，不虚构官网。</p>
+    </div>
+
+    <div class="card featured">
+      <div class="card-head">
+        <div>
+          <div class="card-title">跨赴科技 · KUAFU AI</div>
+          <div class="tags">
+            <span class="tag core">核心新锐</span>
+            <span class="tag cn">中国</span>
+            <span class="tag dev">开发者生态</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">公开资料待进一步核验</div>
+        <div class="k">产品公开</div><div class="v">2024–2025 阶段持续公开推进</div>
+        <div class="k">定位</div><div class="v">AI 原生应用开发 + Multi-Agent 基础设施</div>
+        <div class="k">成熟度</div><div class="v">商业产品 / 开发者生态</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">首次接触入口：自然语言开发 AI 应用</div>
+      <ul class="products">
+        <li><a href="https://www.kuafuai.net/" target="_blank">码上飞 · CodeFlying</a></li>
+        <li><a href="https://github.com/kuafuai/aipexbase" target="_blank">AiPexBase · AI Native BaaS</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.kuafuai.net/" target="_blank">官网</a>
+        <a class="btn" href="https://github.com/kuafuai/aipexbase" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">AutoAgents · 未来式智能</div>
+          <div class="tags">
+            <span class="tag boundary">边界案例</span>
+            <span class="tag cn">中国</span>
+            <span class="tag commercial">商业化</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">2023 年 6 月，略早于严格筛选线</div>
+        <div class="k">产品首次公开</div><div class="v">2023 年后进入企业智能体市场</div>
+        <div class="k">定位</div><div class="v">企业 Agent 平台 / 数字劳动力生产平台</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：企业流程 → Agent 搭建 → 数字劳动力</div>
+      <ul class="products">
+        <li><a href="https://autoagents.ai/" target="_blank">灵搭 · 企业 Agent Builder</a></li>
+        <li><a href="https://autoagents.ai/" target="_blank">元知 · 知识工作智能助手</a></li>
+        <li><a href="https://autoagents.ai/" target="_blank">袋袋 · AI 数字专家方向</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://autoagents.ai/" target="_blank">官网</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">BetterYeah</div>
+          <div class="tags">
+            <span class="tag reference">高价值参考</span>
+            <span class="tag cn">中国</span>
+            <span class="tag commercial">商业化</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">2021 年公开资料口径</div>
+        <div class="k">Agent 产品推进</div><div class="v">2023 年后持续增强 Agent / Workflow / MCP</div>
+        <div class="k">定位</div><div class="v">企业级 AI Agent 开发、部署与管理平台</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：企业流程自动化 → Agent / 业务助手</div>
+      <ul class="products">
+        <li><a href="https://www.betteryeah.com/" target="_blank">BetterYeah AI Agent Platform</a></li>
+        <li><a href="https://ai-docs.betteryeah.com/" target="_blank">Agent / Flow / 知识库 / MCP 文档</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.betteryeah.com/" target="_blank">官网</a>
+        <a class="btn" href="https://ai-docs.betteryeah.com/" target="_blank">官方文档</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">澜码科技 · AskXBOT</div>
+          <div class="tags">
+            <span class="tag reference">高价值参考</span>
+            <span class="tag cn">中国</span>
+            <span class="tag commercial">商业化</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">2023 年 2 月</div>
+        <div class="k">产品首次公开</div><div class="v">2023 年后公开推进 AskXBOT</div>
+        <div class="k">定位</div><div class="v">企业级 AI Agent / 企业知识与流程自动化</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">首次接触入口：专家知识 → Agent 沉淀 → 流程执行</div>
+      <ul class="products">
+        <li><a href="https://www.xbotspace.com/product" target="_blank">AskXBOT</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.xbotspace.com/" target="_blank">官网</a>
+        <a class="btn" href="https://www.xbotspace.com/product" target="_blank">产品页</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="page" id="overseas-core">
+  <div class="section-no">06</div>
+  <h2>海外核心新锐</h2>
+
+  <div class="cards">
+
+    <div class="card featured">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Ema</div>
+          <div class="tags">
+            <span class="tag core">核心新锐</span>
+            <span class="tag global">美国</span>
+            <span class="tag commercial">商业化</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">2023</div>
+        <div class="k">产品首次公开</div><div class="v">2024 年 3 月从隐身状态公开<sup><a href="#s10">[10]</a></sup></div>
+        <div class="k">定位</div><div class="v">Universal AI Employee</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：企业直接“雇佣”AI 员工执行跨系统知识工作</div>
+      <ul class="products">
+        <li><a href="https://www.ema.co/" target="_blank">Universal AI Employee</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.ema.co/" target="_blank">官网</a>
+        <a class="btn" href="https://www.ema.co/blog/" target="_blank">Blog</a>
+      </div>
+    </div>
+
+    <div class="card featured">
+      <div class="card-head">
+        <div>
+          <div class="card-title">11x</div>
+          <div class="tags">
+            <span class="tag core">核心新锐</span>
+            <span class="tag global">美国</span>
+            <span class="tag commercial">商业化</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">公开资料存在 2022 / 2023 两种口径，老板版不作硬判定</div>
+        <div class="k">产品公开</div><div class="v">Alice 于 2023 前后形成公开市场认知</div>
+        <div class="k">定位</div><div class="v">Digital Workers for GTM</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：销售团队 → AI SDR / AI Phone Agent</div>
+      <ul class="products">
+        <li><a href="https://www.11x.ai/worker/alice" target="_blank">Alice · AI SDR</a></li>
+        <li><a href="https://www.11x.ai/" target="_blank">Julian · AI Phone / GTM Worker</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.11x.ai/" target="_blank">官网</a>
+        <a class="btn" href="https://www.linkedin.com/company/11x-ai" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="card featured">
+      <div class="card-head">
+        <div>
+          <div class="card-title">CrewAI</div>
+          <div class="tags">
+            <span class="tag core">核心新锐</span>
+            <span class="tag global">美国 / 全球</span>
+            <span class="tag dev">开发者生态</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">项目公开</div><div class="v">2023 起进入开源 Multi-Agent 生态</div>
+        <div class="k">定位</div><div class="v">Multi-Agent orchestration / enterprise agent platform</div>
+        <div class="k">核心能力</div><div class="v">Agent、Crew、Flow、任务编排与企业部署</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：开发者 / AI 工程团队 → Multi-Agent 编排</div>
+      <ul class="products">
+        <li><a href="https://www.crewai.com/" target="_blank">CrewAI Platform</a></li>
+        <li><a href="https://github.com/crewAIInc/crewAI" target="_blank">CrewAI Open Source Framework</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.crewai.com/" target="_blank">官网</a>
+        <a class="btn" href="https://github.com/crewAIInc/crewAI" target="_blank">GitHub</a>
+        <a class="btn" href="https://blog.crewai.com/" target="_blank">Blog</a>
+      </div>
+    </div>
+
+    <div class="card featured">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Maisa AI</div>
+          <div class="tags">
+            <span class="tag core">核心新锐</span>
+            <span class="tag global">欧洲 / 美国市场</span>
+            <span class="tag commercial">商业化</span>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="k">公司 / 产品</div><div class="v">2024 起公开进入 Agent 市场</div>
+        <div class="k">定位</div><div class="v">Trustworthy Digital Workers / Agentic Process Automation</div>
+        <div class="k">差异点</div><div class="v">强调复杂企业流程、可验证执行与 Chain-of-Work</div>
+        <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">首次接触入口：高价值复杂业务流程 → Digital Worker</div>
+      <ul class="products">
+        <li><a href="https://maisa.ai/" target="_blank">Maisa Digital Workers</a></li>
+        <li><a href="https://maisa.ai/" target="_blank">Maisa Studio</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://maisa.ai/" target="_blank">官网</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="page" id="reference">
+  <div class="section-no">07</div>
+  <h2>海外高价值参考竞品</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-title">Sierra</div>
+      <div class="tags">
+        <span class="tag reference">参考竞品</span>
+        <span class="tag commercial">商业化</span>
+      </div>
+      <div class="facts">
+        <div class="k">成立</div><div class="v">2023</div>
+        <div class="k">产品公开</div><div class="v">2024 年公开商业化</div>
+        <div class="k">定位</div><div class="v">Enterprise customer experience AI Agents</div>
+        <div class="k">相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">入口：客服中心 → AI Agent → CX 自动化</div>
+      <ul class="products">
+        <li><a href="https://sierra.ai/" target="_blank">Sierra Agent Platform</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://sierra.ai/" target="_blank">官网</a>
+        <a class="btn" href="https://sierra.ai/blog" target="_blank">Blog</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Decagon</div>
+      <div class="tags">
+        <span class="tag reference">参考竞品</span>
+        <span class="tag commercial">商业化</span>
+      </div>
+      <div class="facts">
+        <div class="k">成立</div><div class="v">2023</div>
+        <div class="k">公开</div><div class="v">2024 年从隐身状态进入市场</div>
+        <div class="k">定位</div><div class="v">Customer Experience AI Agents</div>
+        <div class="k">相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">入口：客户支持 → Agent 自动回答并执行业务动作</div>
+      <ul class="products">
+        <li><a href="https://decagon.ai/" target="_blank">Decagon AI Agents</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://decagon.ai/" target="_blank">官网</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Maven AGI</div>
+      <div class="tags">
+        <span class="tag reference">参考竞品</span>
+        <span class="tag commercial">商业化</span>
+      </div>
+      <div class="facts">
+        <div class="k">成立</div><div class="v">2023 年</div>
+        <div class="k">产品公开</div><div class="v">2024 前后进入企业 Agent 市场</div>
+        <div class="k">定位</div><div class="v">Enterprise CX AI Agent Platform</div>
+        <div class="k">相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">入口：客户服务 → 企业系统连接 → Agent 执行</div>
+      <ul class="products">
+        <li><a href="https://www.mavenagi.com/" target="_blank">Maven AI Agents</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.mavenagi.com/" target="_blank">官网</a>
+        <a class="btn" href="https://www.mavenagi.com/resources-categories/product-news" target="_blank">产品动态</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Cognition</div>
+      <div class="tags">
+        <span class="tag reference">专业岗位参考</span>
+        <span class="tag commercial">商业化</span>
+      </div>
+      <div class="facts">
+        <div class="k">成立</div><div class="v">2023</div>
+        <div class="k">Devin 公开</div><div class="v">2024 年 3 月</div>
+        <div class="k">定位</div><div class="v">AI Software Engineer</div>
+        <div class="k">相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">入口：研发团队 → AI 工程师 → 软件工程任务</div>
+      <ul class="products">
+        <li><a href="https://devin.ai/" target="_blank">Devin</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.cognition.ai/" target="_blank">Cognition</a>
+        <a class="btn" href="https://devin.ai/" target="_blank">Devin</a>
+        <a class="btn" href="https://docs.devin.ai/" target="_blank">Docs</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Lindy</div>
+      <div class="tags">
+        <span class="tag reference">AI Employee 参考</span>
+        <span class="tag commercial">商业化</span>
+      </div>
+      <div class="facts">
+        <div class="k">成立 / 公开</div><div class="v">约 2023 起进入公开市场</div>
+        <div class="k">定位</div><div class="v">AI Assistant / AI Employee Platform</div>
+        <div class="k">核心能力</div><div class="v">Agent Builder、工作流、应用连接、团队 Agent</div>
+        <div class="k">相关性</div><div class="v"><span class="stars">★★★★☆</span></div>
+      </div>
+      <div class="entry">入口：个人办公效率 → 团队 AI Employee</div>
+      <ul class="products">
+        <li><a href="https://www.lindy.ai/" target="_blank">Lindy AI Agents</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://www.lindy.ai/" target="_blank">官网</a>
+        <a class="btn" href="https://www.lindy.ai/changelog" target="_blank">Changelog</a>
+      </div>
+    </div>
+
+    <div class="card featured">
+      <div class="card-title">Relevance AI</div>
+      <div class="tags">
+        <span class="tag reference">高价值参考</span>
+        <span class="tag commercial">商业化</span>
+      </div>
+      <div class="facts">
+        <div class="k">公司成立</div><div class="v">2020</div>
+        <div class="k">Agent 方向</div><div class="v">2023 后明显强化 AI Workforce 叙事</div>
+        <div class="k">定位</div><div class="v">AI Workforce / Agent Builder</div>
+        <div class="k">相关性</div><div class="v"><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="entry">入口：业务团队 → Agent Builder → AI Workforce</div>
+      <ul class="products">
+        <li><a href="https://relevanceai.com/" target="_blank">AI Workforce</a></li>
+        <li><a href="https://relevanceai.com/" target="_blank">Agent Builder</a></li>
+        <li><a href="https://relevanceai.com/docs/" target="_blank">Agent / Workforce Docs</a></li>
+      </ul>
+      <div class="linkrow">
+        <a class="btn" href="https://relevanceai.com/" target="_blank">官网</a>
+        <a class="btn" href="https://relevanceai.com/docs/" target="_blank">Docs</a>
+        <a class="btn" href="https://www.linkedin.com/company/relevanceai/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>/dev/agents｜观察池</h3>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag watch">观察池</span>
+      <span class="tag dev">Agent Infrastructure</span>
+    </div>
+
+    <p>
+      公开信息仍不足以支撑完整商业竞品判断，因此不进入核心竞争池。
+      其关注方向是 Agent OS、运行环境、生命周期与开发基础设施。
+    </p>
+
+    <div class="facts">
+      <div class="k">公司成立</div><div class="v">待核</div>
+      <div class="k">产品首次公开</div><div class="v">待核</div>
+      <div class="k">成熟度</div><div class="v">公开资料不足</div>
+      <div class="k">JovaAI相关性</div><div class="v"><span class="stars">★★★★☆</span>（方向相关，商业状态待核）</div>
+    </div>
+
+    <ul class="products">
+      <li><a href="https://www.linkedin.com/company/dev-agents" target="_blank">/dev/agents · 公开社媒入口</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="page" id="matrix">
+  <div class="section-no">08</div>
+  <h2>能力矩阵</h2>
+
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th>公司</th>
+        <th>AI Employee<br>叙事</th>
+        <th>Multi-Agent</th>
+        <th>Workflow</th>
+        <th>企业知识</th>
+        <th>系统执行</th>
+        <th>开发者生态</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ema</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+      </tr>
+      <tr>
+        <td>11x</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score low">○</td>
+      </tr>
+      <tr>
+        <td>CrewAI</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+      </tr>
+      <tr>
+        <td>Maisa AI</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+      </tr>
+      <tr>
+        <td>BetterYeah</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+      </tr>
+      <tr>
+        <td>AutoAgents</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+      </tr>
+      <tr>
+        <td>跨赴科技</td>
+        <td class="score low">○</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+      </tr>
+      <tr>
+        <td>Sierra / Decagon</td>
+        <td class="score mid">◐</td>
+        <td class="score low">○</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+      </tr>
+      <tr>
+        <td>Relevance AI</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+        <td class="score mid">◐</td>
+        <td class="score yes">●</td>
+        <td class="score yes">●</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    ● = 产品明确具备 / 主打；◐ = 部分具备或不是核心卖点；○ = 非主要能力。
+    此表用于竞争形态速览，不代表对底层技术实现的审计结论。
+  </div>
+</section>
+
+<section class="page" id="entry">
+  <div class="section-no">09</div>
+  <h2>首次接触入口对比</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>入口类型</th>
+        <th>代表公司</th>
+        <th>客户首先购买的是什么</th>
+        <th>特点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>岗位</td>
+        <td>11x、Cognition、Lindy、Ema</td>
+        <td>一个“可以干活的人”</td>
+        <td>价值表达直接，易建立 ROI</td>
+      </tr>
+      <tr>
+        <td>部门场景</td>
+        <td>Sierra、Decagon、Maven AGI</td>
+        <td>客服 / CX 自动化结果</td>
+        <td>边界清楚，企业采购路径明确</td>
+      </tr>
+      <tr>
+        <td>平台</td>
+        <td>BetterYeah、AutoAgents、澜码、Relevance AI</td>
+        <td>Agent 搭建与管理能力</td>
+        <td>扩展性强，但需要客户有明确构建需求</td>
+      </tr>
+      <tr>
+        <td>开发基础设施</td>
+        <td>CrewAI、跨赴科技、/dev/agents</td>
+        <td>开发效率与 Agent 运行底座</td>
+        <td>更偏开发者与技术采购者</td>
+      </tr>
+      <tr>
+        <td>复杂流程</td>
+        <td>Maisa AI</td>
+        <td>一个可自动完成的高价值业务流程</td>
+        <td>强调可信执行与端到端完成</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="sources">
+  <div class="section-no">10</div>
+  <h2>来源附录</h2>
+
+  <p class="note">
+    来源优先级：官方官网 / 官方文档 / 官方发布 ＞ 主流科技媒体与融资报道 ＞ 公开社媒与项目资料。
+    由于当前研究环境没有提供逐 URL WebFetch 复验能力，本版链接已通过公开搜索进行整理，但不声明所有链接均完成二次页面可访问性验证。
+  </p>
+
+  <ol class="source-list">
+    <li id="s1">BetterYeah 官网：<a href="https://www.betteryeah.com/" target="_blank">https://www.betteryeah.com/</a></li>
+    <li id="s2">BetterYeah 官方文档：<a href="https://ai-docs.betteryeah.com/" target="_blank">https://ai-docs.betteryeah.com/</a></li>
+    <li id="s3">AutoAgents：<a href="https://autoagents.ai/" target="_blank">https://autoagents.ai/</a></li>
+    <li id="s4">澜码 AskXBOT：<a href="https://www.xbotspace.com/product" target="_blank">https://www.xbotspace.com/product</a></li>
+    <li id="s5">元理智能公开报道：<a href="https://36kr.com/p/3522626364676485" target="_blank">36氪</a></li>
+    <li id="s6">KUAFU AI：<a href="https://www.kuafuai.net/" target="_blank">https://www.kuafuai.net/</a></li>
+    <li id="s7">AiPexBase GitHub：<a href="https://github.com/kuafuai/aipexbase" target="_blank">github.com/kuafuai/aipexbase</a></li>
+    <li id="s8">Ema 官网：<a href="https://www.ema.co/" target="_blank">https://www.ema.co/</a></li>
+    <li id="s9">Ema Blog：<a href="https://www.ema.co/blog/" target="_blank">https://www.ema.co/blog/</a></li>
+    <li id="s10">TechCrunch，Ema 从 stealth 公开，2024-03-05：<a href="https://techcrunch.com/2024/03/05/ema-a-universal-ai-employee-emerges-from-stealth-with-25m/" target="_blank">TechCrunch</a></li>
+    <li id="s11">11x：<a href="https://www.11x.ai/" target="_blank">https://www.11x.ai/</a></li>
+    <li id="s12">11x Alice：<a href="https://www.11x.ai/worker/alice" target="_blank">https://www.11x.ai/worker/alice</a></li>
+    <li id="s13">CrewAI：<a href="https://www.crewai.com/" target="_blank">https://www.crewai.com/</a></li>
+    <li id="s14">CrewAI GitHub：<a href="https://github.com/crewAIInc/crewAI" target="_blank">github.com/crewAIInc/crewAI</a></li>
+    <li id="s15">Maisa AI：<a href="https://maisa.ai/" target="_blank">https://maisa.ai/</a></li>
+    <li id="s16">Sierra：<a href="https://sierra.ai/" target="_blank">https://sierra.ai/</a></li>
+    <li id="s17">Decagon：<a href="https://decagon.ai/" target="_blank">https://decagon.ai/</a></li>
+    <li id="s18">Maven AGI：<a href="https://www.mavenagi.com/" target="_blank">https://www.mavenagi.com/</a></li>
+    <li id="s19">Cognition：<a href="https://www.cognition.ai/" target="_blank">https://www.cognition.ai/</a></li>
+    <li id="s20">Devin：<a href="https://devin.ai/" target="_blank">https://devin.ai/</a></li>
+    <li id="s21">Lindy：<a href="https://www.lindy.ai/" target="_blank">https://www.lindy.ai/</a></li>
+    <li id="s22">Relevance AI：<a href="https://relevanceai.com/" target="_blank">https://relevanceai.com/</a></li>
+    <li id="s23">Relevance AI Docs：<a href="https://relevanceai.com/docs/" target="_blank">https://relevanceai.com/docs/</a></li>
+    <li id="s24">/dev/agents 公开 LinkedIn：<a href="https://www.linkedin.com/company/dev-agents" target="_blank">LinkedIn</a></li>
+  </ol>
+
+  <div class="footer-note">
+    <strong>时间口径说明：</strong>
+    “公司成立时间”和“产品首次公开时间”分别列示。部分创业公司在工商成立、团队启动、产品发布、从 stealth 公开之间存在数月至一年以上差异，因此不混用。<br><br>
+    <strong>不确定性说明：</strong>
+    11x 的成立年份、跨赴科技的精确工商成立时间、/dev/agents 的公司与产品状态等公开资料仍存在不足，因此正文采用“口径不一 / 待核”而非硬填数值。<br><br>
+    <strong>报告边界：</strong>
+    本版仅用于竞品信息与市场形态对比，不包含 JovaAI 增长路线、24 个月规划、融资策略或复制建议。
+  </div>
+</section>
+
+</body>
+</html>
