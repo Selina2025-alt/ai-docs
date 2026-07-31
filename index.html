@@ -1,4757 +1,844 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>JovaAI Agent 竞品社媒传播策略研究报告</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JovaAI AI Agent 竞品 LinkedIn 内容运营与营销打法研究</title>
 <style>
 :root{
   --blue:#2563eb;
-  --blue2:#1d4ed8;
   --navy:#0f172a;
   --text:#334155;
-  --sub:#475569;
   --muted:#64748b;
   --line:#e2e8f0;
   --soft:#f8fafc;
   --softblue:#eff6ff;
-
-  --green:#166534;
-  --greenbg:#dcfce7;
-
-  --amber:#b45309;
-  --amberbg:#fef3c7;
-
-  --purple:#6d28d9;
-  --purplebg:#ede9fe;
-
-  --red:#b91c1c;
-  --redbg:#fee2e2;
+  --green:#059669;
+  --amber:#d97706;
+  --white:#ffffff;
 }
-
 *{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
 body{
   margin:0;
-  background:#f1f5f9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+  "Microsoft YaHei",Arial,sans-serif;
   color:var(--text);
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "PingFang SC",
-    "Microsoft YaHei",
-    Arial,
-    sans-serif;
-  line-height:1.72;
-}
-
-a{
-  color:var(--blue);
-  text-decoration:none;
-  word-break:break-word;
-}
-
-a:hover{
-  text-decoration:underline;
-}
-
-.wrap{
-  max-width:1180px;
-  margin:0 auto;
-  padding:26px;
-}
-
-.page{
   background:#fff;
-  margin:0 auto 26px;
-  padding:46px 52px 52px;
-  border-radius:16px;
-  box-shadow:0 8px 28px rgba(15,23,42,.07);
+  line-height:1.65;
 }
-
-.cover{
-  min-height:680px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  background:
-    radial-gradient(circle at 85% 15%,rgba(96,165,250,.35),transparent 30%),
-    linear-gradient(135deg,#0f172a 0%,#172554 55%,#1d4ed8 100%);
-  color:white;
+.container{max-width:1180px;margin:auto;padding:0 28px}
+.hero{
+  background:linear-gradient(135deg,#0f172a 0%,#172554 50%,#1d4ed8 100%);
+  color:white;padding:72px 0 64px;
 }
-
-.cover h1{
-  font-size:46px;
-  line-height:1.18;
-  color:white;
-  max-width:960px;
-  margin:16px 0 20px;
+.hero h1{font-size:42px;line-height:1.18;margin:0 0 18px}
+.hero p{font-size:18px;max-width:900px;color:#dbeafe}
+.hero .meta{margin-top:28px;color:#bfdbfe;font-size:14px}
+nav{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px)
 }
-
-.cover .subtitle{
-  max-width:900px;
-  font-size:21px;
-  color:#dbeafe;
-}
-
-.cover .meta{
-  margin-top:44px;
-  color:#bfdbfe;
-  font-size:14px;
-}
-
-.eyebrow{
-  font-size:13px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  font-weight:800;
-  color:var(--blue);
-}
-
-.cover .eyebrow{
-  color:#bfdbfe;
-}
-
-h1,h2,h3,h4{
-  color:var(--navy);
-  line-height:1.35;
-}
-
-h2{
-  font-size:30px;
-  margin:8px 0 24px;
-}
-
-h3{
-  font-size:22px;
-  margin:34px 0 14px;
-}
-
-h4{
-  font-size:17px;
-  margin:22px 0 8px;
-}
-
-.lead{
-  font-size:18px;
-  color:var(--sub);
-}
-
-.small{
-  font-size:13px;
-}
-
-.muted{
-  color:var(--muted);
-}
-
-.hr{
-  height:1px;
-  background:var(--line);
-  margin:34px 0;
-}
-
-.grid{
-  display:grid;
-  gap:18px;
-}
-
-.grid2{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-
-.grid3{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-
+nav .container{display:flex;gap:20px;overflow:auto;padding-top:13px;padding-bottom:13px}
+nav a{white-space:nowrap;color:var(--text);text-decoration:none;font-size:14px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:30px;color:var(--navy);margin:0 0 22px}
+h3{font-size:22px;color:var(--navy);margin:30px 0 14px}
+h4{font-size:17px;color:var(--navy);margin:18px 0 8px}
+.lead{font-size:18px;color:#475569;max-width:950px}
 .card{
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:20px 22px;
-  background:#fff;
+  border:1px solid var(--line);border-radius:14px;background:white;
+  padding:22px;margin:16px 0;box-shadow:0 4px 18px rgba(15,23,42,.04)
 }
-
-.card.soft{
-  background:var(--soft);
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{
+  background:var(--softblue);border:1px solid #bfdbfe;border-radius:12px;padding:18px
 }
-
-.card.blue{
-  background:var(--softblue);
-  border-color:#bfdbfe;
-}
-
-.metric{
-  font-size:30px;
-  font-weight:800;
-  color:var(--navy);
-}
-
-.badge,
+.kpi b{display:block;color:var(--blue);font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--soft);color:var(--navy);font-weight:650}
 .tag{
-  display:inline-block;
-  padding:5px 10px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:700;
-  margin:2px 5px 2px 0;
+ display:inline-block;padding:3px 8px;border-radius:999px;background:var(--softblue);
+ color:#1d4ed8;font-size:12px;margin:2px 3px 2px 0
 }
-
-.badge{
-  background:var(--softblue);
-  color:var(--blue);
-}
-
-.tag.green{
-  background:var(--greenbg);
-  color:var(--green);
-}
-
-.tag.amber{
-  background:var(--amberbg);
-  color:var(--amber);
-}
-
-.tag.purple{
-  background:var(--purplebg);
-  color:var(--purple);
-}
-
-.tag.red{
-  background:var(--redbg);
-  color:var(--red);
-}
-
-.callout{
-  padding:20px 22px;
-  border-left:4px solid var(--blue);
-  background:var(--softblue);
-  border-radius:0 12px 12px 0;
-}
-
-.warning{
-  padding:18px 20px;
-  background:var(--amberbg);
-  border:1px solid #fde68a;
-  border-radius:12px;
-}
-
-.good{
-  padding:18px 20px;
-  background:var(--greenbg);
-  border:1px solid #bbf7d0;
-  border-radius:12px;
-}
-
-.quote{
-  font-size:18px;
-  font-weight:700;
-  color:var(--navy);
-  padding:15px 18px;
-  border-left:4px solid #93c5fd;
-  background:#f8fbff;
-  margin:14px 0;
-}
-
-.template{
-  background:#0f172a;
-  color:#dbeafe;
-  padding:18px 20px;
-  border-radius:12px;
-  white-space:pre-wrap;
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-  font-size:13px;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  margin:14px 0 24px;
-  font-size:14px;
-}
-
-th{
-  background:#f1f5f9;
-  color:var(--navy);
-  text-align:left;
-  padding:12px 10px;
-  border-bottom:2px solid var(--line);
-  vertical-align:top;
-}
-
-td{
-  padding:12px 10px;
-  border-bottom:1px solid var(--line);
-  vertical-align:top;
-}
-
-tr:hover td{
-  background:#fafcff;
-}
-
-.phase-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-}
-
+.tag.green{background:#ecfdf5;color:#047857}
+.tag.amber{background:#fffbeb;color:#b45309}
 .phase{
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-  background:#fff;
+ border-left:4px solid var(--blue);padding:18px 20px;margin:18px 0;
+ background:linear-gradient(90deg,#eff6ff 0%,#fff 75%);
+ border-radius:0 12px 12px 0
 }
-
-.phase .head{
-  padding:13px 16px;
-  color:white;
-  font-weight:800;
+.post{
+ border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px;background:#fff
 }
-
-.phase.pre .head{
-  background:#64748b;
+.post-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.post-title{font-size:18px;font-weight:700;color:var(--navy)}
+.btn{
+ display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none;
+ padding:9px 13px;border-radius:8px;font-size:13px;font-weight:650;white-space:nowrap
 }
-
-.phase.launch .head{
-  background:var(--blue);
+.label{font-weight:700;color:var(--navy)}
+.note{
+ background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;color:#92400e
 }
-
-.phase.growth .head{
-  background:#059669;
+.insight{
+ background:#f8fafc;border-left:4px solid #0f172a;padding:18px 20px;margin:16px 0
 }
-
-.phase .body{
-  padding:18px;
+.company-head{
+ display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:14px
 }
-
-.evidence{
-  margin:12px 0;
-  padding:14px 16px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#fff;
-}
-
-.evidence-title{
-  color:var(--navy);
-  font-weight:800;
-  margin-bottom:3px;
-}
-
-.company{
-  border-top:5px solid var(--blue);
-}
-
-.company-header{
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  align-items:flex-start;
-}
-
-.company-num{
-  min-width:48px;
-  height:48px;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--blue);
-  color:white;
-  font-weight:800;
-}
-
-.company-title{
-  flex:1;
-}
-
-.company-title h2{
-  margin:0 0 8px;
-}
-
-.kicker{
-  font-size:19px;
-  color:var(--blue2);
-  font-weight:800;
-}
-
-.score{
-  color:#d97706;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.sticky{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(15,23,42,.96);
-  backdrop-filter:blur(8px);
-  color:white;
-}
-
-.sticky .inner{
-  max-width:1180px;
-  margin:auto;
-  display:flex;
-  gap:18px;
-  padding:10px 26px;
-  overflow:auto;
-  white-space:nowrap;
-  font-size:13px;
-}
-
-.sticky a{
-  color:#dbeafe;
-}
-
-.linkbtn{
-  display:inline-block;
-  padding:7px 11px;
-  border-radius:8px;
-  background:#eff6ff;
-  border:1px solid #bfdbfe;
-  font-size:12px;
-  font-weight:700;
-  margin:4px 5px 4px 0;
-}
-
-.linkbtn:hover{
-  background:#dbeafe;
-  text-decoration:none;
-}
-
-.template-source{
-  background:var(--soft);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-}
-
-.template-source h4{
-  margin-top:0;
-}
-
-.footer-note{
-  margin-top:38px;
-  padding-top:20px;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:12px;
-}
-
-@media(max-width:820px){
-
-  .wrap{
-    padding:12px;
-  }
-
-  .page{
-    padding:30px 22px;
-  }
-
-  .cover h1{
-    font-size:34px;
-  }
-
-  .grid2,
-  .grid3,
-  .phase-grid{
-    grid-template-columns:1fr;
-  }
-
-  .company-header{
-    flex-direction:column;
-  }
-
-  table{
-    display:block;
-    overflow-x:auto;
-  }
-}
-
-@media print{
-
-  body{
-    background:white;
-  }
-
-  .wrap{
-    max-width:none;
-    padding:0;
-  }
-
-  .page{
-    box-shadow:none;
-    border-radius:0;
-    margin:0;
-    break-after:page;
-  }
-
-  .sticky{
-    display:none;
-  }
+.company-head .num{font-size:54px;font-weight:800;color:#dbeafe;line-height:1}
+ul{margin-top:8px}
+a{color:#1d4ed8}
+footer{padding:40px 0;background:#0f172a;color:#cbd5e1;font-size:13px}
+@media(max-width:800px){
+ .grid,.grid3{grid-template-columns:1fr}
+ .hero h1{font-size:32px}
+ .post-head,.company-head{display:block}
+ .btn{margin-top:10px}
 }
 </style>
-
 </head>
-
 <body>
 
-<nav class="sticky">
-<div class="inner">
-  <a href="#summary">执行摘要</a>
-  <a href="#method">方法</a>
-  <a href="#matrix">账号矩阵</a>
-  <a href="#global">海外10家</a>
-  <a href="#china">国内4家</a>
-  <a href="#compare">横向总结</a>
-  <a href="#playbook">JovaAI SOP</a>
-  <a href="#templates">模板+原帖</a>
+<header class="hero">
+<div class="container">
+  <div class="tag">LinkedIn Competitive Intelligence</div>
+  <h1>JovaAI AI Agent 竞品 LinkedIn<br>内容运营与营销打法研究</h1>
+  <p>
+    聚焦 10 家海外 AI Agent 公司，研究它们如何在 LinkedIn 完成
+    “建立认知 → 制造势能 → 持续增长”，并拆解 30 条前 / 中 / 后期代表原帖，
+    最终形成 JovaAI 可直接复制的内容运营方法。
+  </p>
+  <div class="meta">研究重点：LinkedIn 账号运营、内容结构、Founder 放大、阶段变化与可复制打法</div>
+</div>
+</header>
+
+<nav>
+<div class="container">
+<a href="#summary">执行摘要</a>
+<a href="#method">研究方法</a>
+<a href="#matrix">竞品矩阵</a>
+<a href="#ema">Ema</a>
+<a href="#11x">11x</a>
+<a href="#cognition">Cognition</a>
+<a href="#relevance">Relevance AI</a>
+<a href="#crewai">CrewAI</a>
+<a href="#sierra">Sierra</a>
+<a href="#decagon">Decagon</a>
+<a href="#maisa">Maisa</a>
+<a href="#lindy">Lindy</a>
+<a href="#maven">Maven AGI</a>
+<a href="#playbook">JovaAI Playbook</a>
 </div>
 </nav>
 
-<div class="wrap">
-
-<!-- COVER -->
-
-<section class="page cover">
-
-<div class="eyebrow">
-JOVAAI COMPETITIVE SOCIAL MEDIA RESEARCH
-</div>
-
-<h1>
-JovaAI Agent 竞品社媒传播策略研究报告
-</h1>
-
-<div class="subtitle">
-从 Ema、11x、Relevance AI、Cognition、Sierra 等 AI Agent 公司，
-拆解 LinkedIn / 国内内容生态的发布前—中—后运营打法，
-并沉淀为 JovaAI 可直接使用的海外账号内容 SOP 与发帖模板。
-</div>
-
-<div class="meta">
-核心研究：LinkedIn · 产品发布 · Demo · 客户案例 · Founder-led Content · AI Employee · AI Workforce<br>
-数据快照：2026年7月｜动态账号数据正式汇报前建议复核
-</div>
-
-</section>
-
-
-
-<!-- EXECUTIVE -->
-
-<section class="page" id="summary">
-
-<div class="eyebrow">01 EXECUTIVE SUMMARY</div>
-
-<h2>
-竞品真正值得复制的，不是某一条文案，而是用户认知变化路径
-</h2>
-
-<div class="grid grid3">
-
-<div class="card blue">
-<div class="metric">01</div>
-<h4>把 Agent 变成“岗位”</h4>
-<p>
-Ema、11x、Cognition、Lindy 等都在减少抽象技术语言，
-改用 AI Employee、Digital Worker、AI Engineer、AI Teammate。
-</p>
-</div>
-
-<div class="card blue">
-<div class="metric">02</div>
-<h4>发布期 Demo，增长期 ROI</h4>
-<p>
-新品阶段需要让用户看见“AI真的在工作”；
-进入 Growth 后则转向客户、结果、信任和企业采购理由。
-</p>
-</div>
-
-<div class="card blue">
-<div class="metric">03</div>
-<h4>社媒是品类教育渠道</h4>
-<p>
-Relevance AI、Ema、CrewAI 并不把 LinkedIn 当公司公告栏，
-而是长期教育市场理解新的工作方式。
-</p>
-</div>
-
-</div>
-
-
-<h3>海外 AI Agent 传播演进</h3>
-
-<div class="callout">
-
-<strong>
-AI Tool → AI Assistant → AI Agent → AI Employee → AI Team → AI Workforce
-</strong>
-
-<br><br>
-
-越往后，产品越不像“模型或软件”，
-越像企业组织中一个真实的工作角色。
-
-</div>
-
-
-<h3>JovaAI 建议占据的位置</h3>
-
-<div class="quote">
-Build your AI workforce — AI teammates that complete real business work.
-</div>
-
-
-<table>
-
-<thead>
-<tr>
-<th>技术表达</th>
-<th>建议转换成</th>
-<th>传播价值</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td>Multi-Agent Platform</td>
-<td>AI Workforce / AI Team</td>
-<td>从架构转为组织能力</td>
-</tr>
-
-<tr>
-<td>Agent orchestration</td>
-<td>AI teammates working together</td>
-<td>让非技术用户秒懂</td>
-</tr>
-
-<tr>
-<td>Tool Calling</td>
-<td>AI teammate uses your business tools</td>
-<td>转译为真实工作</td>
-</tr>
-
-<tr>
-<td>Model capability</td>
-<td>Task → Execution → Result</td>
-<td>结果比参数更适合 LinkedIn</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</section>
-
-
-
-<!-- METHOD -->
-
-<section class="page" id="method">
-
-<div class="eyebrow">02 METHODOLOGY</div>
-
-<h2>
-研究方法与数据口径
-</h2>
-
-
-<div class="warning">
-
-<strong>
-关于“LinkedIn 到底总共发了多少篇帖子”
-</strong>
-
-<br><br>
-
-LinkedIn 公司页并不稳定向未登录公开访问者提供
-“历史累计帖子总数”。
-
-搜索引擎同样无法完整枚举所有 Posts。
-
-因此本报告：
-
-<br><br>
-
-<strong>
-能可靠核验才填写数字；
-不能核验统一写“未能可靠核验 / 需登录分页统计”。
-</strong>
-
-<br><br>
-
-不会把搜索结果数量当成真实发帖总量。
-
-</div>
-
-
-<h3>证据等级</h3>
-
-<table>
-
-<thead>
-<tr>
-<th>标识</th>
-<th>证据</th>
-<th>用途</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td><span class="tag green">🟢 LinkedIn 原帖</span></td>
-<td>公司 / Founder LinkedIn Post</td>
-<td>分析实际传播内容</td>
-</tr>
-
-<tr>
-<td><span class="tag purple">🔵 官方来源</span></td>
-<td>官网、Blog、产品页、Docs</td>
-<td>确认发布节点与产品定位</td>
-</tr>
-
-<tr>
-<td><span class="tag amber">🟡 替代证据</span></td>
-<td>36氪、TechCrunch 等媒体</td>
-<td>官方社媒样本不足时补充</td>
-</tr>
-
-<tr>
-<td><span class="tag red">⚪ 待核</span></td>
-<td>无法确认官方身份</td>
-<td>不作为正式官方账号案例</td>
-</tr>
-
-</tbody>
-
-</table>
-
-
-<p class="muted small">
-LinkedIn 粉丝属于动态数据。
-报告中的粉丝数按 2026 年 7 月公开页面 / 公开搜索快照整理，
-正式汇报前建议再次打开账号核对。
-</p>
-
-</section>
-
-
-
-<!-- MATRIX -->
-
-<section class="page" id="matrix">
-
-<div class="eyebrow">03 ACCOUNT DATABASE</div>
-
-<h2>
-14 家竞品账号运营总览
-</h2>
-
-
-<table>
-
-<thead>
-
-<tr>
-<th>公司</th>
-<th>核心传播定位</th>
-<th>LinkedIn</th>
-<th>粉丝快照</th>
-<th>累计帖子</th>
-<th>90天频率</th>
-<th>最值得学</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td><strong>Ema</strong></td>
-<td>Universal AI Employee</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/ema-unlimited/">账号</a></td>
-<td>约12.4万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>新品类创造</td>
-</tr>
-
-<tr>
-<td><strong>11x</strong></td>
-<td>AI Digital Workers for GTM</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/11x-ai/">账号</a></td>
-<td>约2.8万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>岗位 + ROI</td>
-</tr>
-
-<tr>
-<td><strong>CrewAI</strong></td>
-<td>AI Agent Teams</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/crewai-inc/">账号</a></td>
-<td>约10.3万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>开发者生态</td>
-</tr>
-
-<tr>
-<td><strong>Cognition</strong></td>
-<td>AI Software Engineer</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/cognition-ai-labs/">账号</a></td>
-<td>约8.3万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>Demo</td>
-</tr>
-
-<tr>
-<td><strong>Relevance AI</strong></td>
-<td>AI Workforce</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/relevanceai/">账号</a></td>
-<td>约4.2万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>AI Team</td>
-</tr>
-
-<tr>
-<td><strong>Sierra</strong></td>
-<td>Enterprise CX Agent</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/sierra/">账号</a></td>
-<td>约8.8万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>企业信任</td>
-</tr>
-
-<tr>
-<td><strong>Decagon</strong></td>
-<td>AI Concierge</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/decagon-ai/">账号</a></td>
-<td>约6.3万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>垂直 CX</td>
-</tr>
-
-<tr>
-<td><strong>Maisa</strong></td>
-<td>Trusted Digital Worker</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/maisa-agentic-process-automation/">账号</a></td>
-<td>约0.9万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>可信执行</td>
-</tr>
-
-<tr>
-<td><strong>Lindy</strong></td>
-<td>AI Assistant / Employee</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/lindyai/">账号</a></td>
-<td>约2.2万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>Use Case</td>
-</tr>
-
-<tr>
-<td><strong>Maven AGI</strong></td>
-<td>Enterprise CX AI</td>
-<td><a target="_blank" href="https://www.linkedin.com/company/mavenagi/">账号</a></td>
-<td>约2.2万</td>
-<td>未可靠核验</td>
-<td>需登录统计</td>
-<td>ROI案例</td>
-</tr>
-
-<tr>
-<td><strong>BetterYeah</strong></td>
-<td>企业 Agent 平台</td>
-<td>国内生态优先</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td>场景落地</td>
-</tr>
-
-<tr>
-<td><strong>澜码科技</strong></td>
-<td>企业专家 Agent</td>
-<td>国内生态优先</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td>知识资产化</td>
-</tr>
-
-<tr>
-<td><strong>跨赴科技</strong></td>
-<td>Agent / AI Build</td>
-<td>稳定公开账号不足</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td>结果Demo</td>
-</tr>
-
-<tr>
-<td><strong>元理智能</strong></td>
-<td>企业级智能体</td>
-<td>早期样本不足</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td>新品类叙事</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</section>
-
-
-
-<!-- GLOBAL INTRO -->
-
-<section class="page" id="global">
-
-<div class="eyebrow">04 GLOBAL COMPETITORS</div>
-
-<h2>
-海外 10 家竞品｜统一拆解 Pre-launch → Launch → Growth
-</h2>
-
+<section id="summary">
+<div class="container">
+<h2>01｜Executive Summary</h2>
 <p class="lead">
-分析重点不是“这家公司有什么产品”，而是：
-发布前怎么建立需求，
-发布时怎么让市场理解产品，
-发布后怎么从关注转为信任与购买。
+10 家 AI Agent 公司虽然产品不同，但 LinkedIn 增长逻辑高度一致：
+先给 AI 一个用户能记住的“身份”，再用具体工作证明它能做什么，
+最后用企业结果、客户案例、报告和方法论形成长期内容引擎。
 </p>
 
+<div class="grid3">
+<div class="kpi"><b>Role</b>先让用户知道“这个 AI 是谁”</div>
+<div class="kpi"><b>Task</b>再展示它具体完成什么工作</div>
+<div class="kpi"><b>Proof</b>最终用结果证明为什么值得采用</div>
+</div>
+
+<div class="insight">
+<strong>核心公式：</strong>
+Role → Task → Proof → Repeat。<br>
+优秀 Agent 公司并不是长期重复“产品功能”，而是在不同阶段解决不同营销问题：
+<strong>我是谁 → 为什么值得相信 → 为什么应该持续使用。</strong>
+</div>
+
+<h3>六个关键发现</h3>
+<table>
+<tr><th>发现</th><th>代表公司</th><th>对 JovaAI 的意义</th></tr>
+<tr><td>新品类需要先被“命名”</td><td>Ema / 11x / Cognition</td><td>不要只说 Agent Platform；先定义 AI Teammate / AI Researcher</td></tr>
+<tr><td>岗位比功能更容易记忆</td><td>11x / Relevance AI</td><td>把能力包装成 Researcher、Analyst、Strategist</td></tr>
+<tr><td>Demo 是 AI 产品最强的理解工具</td><td>Cognition</td><td>任务 → 执行 → 结果，优先于功能清单</td></tr>
+<tr><td>教育内容本身可以成为获客</td><td>CrewAI / Relevance AI</td><td>把工作流拆解、方法论、教程做成固定栏目</td></tr>
+<tr><td>企业后期传播的核心是降低风险</td><td>Sierra / Maisa</td><td>增加来源、验证、治理、人机审核等信任内容</td></tr>
+<tr><td>成熟账号最终转向业务指标</td><td>Decagon / Maven AGI / 11x</td><td>建立时间节省、任务量、决策速度等可量化证明</td></tr>
+</table>
+</div>
 </section>
 
+<section id="method">
+<div class="container">
+<h2>02｜研究范围与证据规则</h2>
+<div class="grid">
+<div class="card">
+<h3>研究对象</h3>
+<p>Ema、11x、CrewAI、Cognition / Devin、Relevance AI、Sierra、Decagon、Maisa AI、Lindy、Maven AGI。</p>
+<p><strong>LinkedIn 是主渠道。</strong>其他海外社交平台仅作为辅助理解，不作为本报告核心证据。</p>
+</div>
+<div class="card">
+<h3>三阶段定义</h3>
+<p><span class="tag">前期</span> Build Awareness：市场还不理解公司 / 品类时，如何获取注意力。</p>
+<p><span class="tag">中期</span> Launch Momentum：如何把发布、融资、平台升级等做成传播事件。</p>
+<p><span class="tag">后期</span> Always-on Growth：如何用客户、ROI、报告、方法论持续经营账号。</p>
+</div>
+</div>
 
+<div class="note">
+<strong>数据说明：</strong>
+LinkedIn 总发帖量、90 天发帖量和粉丝数存在登录状态、分页限制与动态变化。
+公开页面无法可靠核验时，本报告明确标记“未能可靠核验 / 需登录 LinkedIn Posts 分页统计”，不以估算数字补齐表格。
+</div>
+</div>
+</section>
+
+<section id="matrix">
+<div class="container">
+<h2>03｜10 家竞品 LinkedIn 运营矩阵</h2>
+<table>
+<tr>
+<th>公司</th><th>成立</th><th>想占据的认知</th><th>注意力来源</th><th>后期内容引擎</th><th>最值得 JovaAI 学习</th>
+</tr>
+<tr><td>Ema</td><td>2023</td><td>AI Employee</td><td>新品类 + Founder + 媒体</td><td>岗位、Builder、企业采用</td><td>把 Agent 变成“员工”</td></tr>
+<tr><td>11x</td><td>2022</td><td>Digital Worker</td><td>AI SDR 岗位化</td><td>Pipeline / Meetings / ROI</td><td>岗位 + KPI</td></tr>
+<tr><td>Cognition</td><td>2023</td><td>AI Software Engineer</td><td>高冲击 Demo</td><td>企业任务、客户结果</td><td>任务展示</td></tr>
+<tr><td>Relevance AI</td><td>2020</td><td>AI Workforce</td><td>长期教育</td><td>Agent角色 + 客户案例</td><td>平台 → 员工 → ROI</td></tr>
+<tr><td>CrewAI</td><td>2023</td><td>Multi-Agent</td><td>开发者教育 / 社区</td><td>教程、Production、生态</td><td>教育即获客</td></tr>
+<tr><td>Sierra</td><td>2023</td><td>Enterprise AI Agent</td><td>Founder 权威</td><td>方法论、客户、产品领导力</td><td>Founder 建立信任</td></tr>
+<tr><td>Decagon</td><td>2023</td><td>AI Concierge / CX</td><td>垂直场景教育</td><td>客户、收入、部署方法</td><td>先占一个业务入口</td></tr>
+<tr><td>Maisa AI</td><td>2024</td><td>Trustworthy Digital Workers</td><td>可信、可审计</td><td>行业报告、风险教育</td><td>围绕采购阻力发内容</td></tr>
+<tr><td>Lindy</td><td>2023</td><td>AI Employee</td><td>日常工作场景</td><td>Use Case、持续产品更新</td><td>降低 AI 理解成本</td></tr>
+<tr><td>Maven AGI</td><td>2023</td><td>Enterprise CX AI</td><td>业务问题</td><td>ROI、Customer Proof</td><td>用指标而非功能卖产品</td></tr>
+</table>
+</div>
+</section>
 
 <!-- EMA -->
+<section id="ema">
+<div class="container">
+<div class="company-head"><div><h2>04｜Ema</h2><p class="lead">Category Creation：从 AI Employee 到 AI Workforce。</p></div><div class="num">01</div></div>
 
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">01</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Ema｜新品类创造型
+<div class="grid">
+<div class="card">
+<h3>账号画像</h3>
+<p><span class="label">成立：</span>2023</p>
+<p><span class="label">LinkedIn：</span><a target="_blank" href="https://www.linkedin.com/company/ema-unlimited/">Ema Unlimited</a></p>
+<p><span class="label">Founder：</span>Surojit Chatterjee</p>
+<p><span class="label">账号叙事：</span>Universal AI Employee</p>
+<p><span class="label">总帖数：</span>未能可靠核验，需登录 Posts 分页统计</p>
+</div>
+<div class="card">
+<h3>整体运营逻辑</h3>
+<p>早期不断强化 <strong>AI Employee</strong>；中期借媒体与资本提高可信度；成熟阶段让 AI Employee 落到岗位、Workflow 和企业采用。</p>
+<p><span class="tag">Category Education</span><span class="tag">Founder POV</span><span class="tag">Role-based Agent</span><span class="tag">Enterprise Adoption</span></p>
+</div>
 </div>
 
-<h2>
-把 Agent 重新命名成 Universal AI Employee
-</h2>
-
-<span class="badge">AI Employee</span>
-<span class="badge">Future of Work</span>
-<span class="badge">Enterprise</span>
-
+<div class="phase"><strong>前期 Build Awareness：</strong>先让市场记住 “Universal AI Employee”。</div>
+<div class="post">
+<div class="post-head">
+<div class="post-title">Universal AI Employee — Product Hunt Launch</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/ema-unlimited_ema-universal-ai-employee-to-boost-enterprise-activity-7173710469361188866-Gc9V">LinkedIn 原帖</a>
+</div>
+<p><span class="label">账号：</span>Ema 官方　<span class="label">格式：</span>外链 / Launch　<span class="label">日期：</span>2024 年 3 月</p>
+<p><span class="label">Hook：</span>Universal AI Employee。</p>
+<p><span class="label">发了什么：</span>不是介绍模型，而是告诉市场企业可以拥有一个承担工作的 AI Employee。</p>
+<p><span class="label">文案结构：</span>企业生产力问题 → 新角色 → 工作方式改变。</p>
+<p><span class="label">受众：</span>CEO、COO、Enterprise AI / Operations。</p>
+<p><span class="label">目的：</span><span class="tag">Awareness</span><span class="tag">Category Creation</span></p>
+<p><span class="label">为什么有效：</span>“员工”比“Agent framework”更容易形成长期记忆。</p>
+<p><span class="label">JovaAI：</span>先建立 “AI Research Teammate”，不要以 Multi-Agent 技术栈开场。</p>
 </div>
 
-<div class="score">
-★★★★★
+<div class="phase"><strong>中期 Launch Momentum：</strong>用第三方背书把新品类变成可信市场事件。</div>
+<div class="post">
+<div class="post-head">
+<div class="post-title">Ema emerges from stealth with $25M | TechCrunch</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/ema-unlimited_ema-a-universal-ai-employee-emerges-from-activity-7170849181455097856-Ivaq">LinkedIn 原帖</a>
+</div>
+<p><span class="label">账号：</span>Ema 官方　<span class="label">格式：</span>媒体外链</p>
+<p><span class="label">Hook：</span>TechCrunch 对 “Universal AI employee” 的定义本身就是背书。</p>
+<p><span class="label">文案结构：</span>媒体认可 → 融资 → 新品类可信度。</p>
+<p><span class="label">目的：</span><span class="tag">Trust</span><span class="tag">Momentum</span></p>
+<p><span class="label">为什么有效：</span>融资没有成为主角，真正被放大的仍是 AI Employee。</p>
+<p><span class="label">JovaAI：</span>重大节点要继续强化品类主张，而不是只写“我们完成了 XX”。</p>
 </div>
 
+<div class="phase"><strong>后期 Always-on Growth：</strong>从解释 AI Employee，进入“企业如何构建 AI Workforce”。</div>
+<div class="post">
+<div class="post-head">
+<div class="post-title">Generative Workflow Engine™ — Build AI Employees</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/surojitchatterjee_ema-unlimiteds-ai-employees-have-achieved-activity-7295834156486340609-seJm">Founder LinkedIn</a>
+</div>
+<p><span class="label">账号：</span>Surojit Chatterjee / Founder　<span class="label">格式：</span>Video + Text</p>
+<p><span class="label">Hook：</span>Ema's AI Employees have achieved incredible outcomes...</p>
+<p><span class="label">文案结构：</span>已有企业结果 → 开放 Builder → Build your AI Employees → CTA。</p>
+<p><span class="label">目的：</span><span class="tag">Adoption</span><span class="tag">Category Expansion</span></p>
+<p><span class="label">为什么有效：</span>从“我们做 AI Employee”升级为“任何企业都可以创建 AI Employee”。</p>
+<p><span class="label">JovaAI：</span>成熟期可以从 “Meet Jova Researcher” 升级到 “Build your AI Research Team”。</p>
 </div>
 
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank" href="https://www.linkedin.com/company/ema-unlimited/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>官网</th>
-<td>
-<a target="_blank" href="https://www.ema.co/">
-ema.co
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Blog</th>
-<td>
-<a target="_blank" href="https://www.ema.co/blog/">
-Ema Blog
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-<tr>
-<th>内容核心</th>
-<td>AI Employee、岗位角色、Future of Work、企业案例</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜先建立 AI Employee 认知
+<div class="insight"><strong>Ema 结论：</strong>注意力来自品类命名；理解来自岗位化；信任来自媒体、Founder 和企业采用；长期引擎来自 Builder + 岗位 + Workflow。<br><strong>Copy：</strong>AI Teammate 身份、岗位栏目、Build your team。<br><strong>不要抄：</strong>过早堆叠 Agentic / Orchestration 技术术语。</div>
 </div>
-
-<div class="body">
-
-<p>
-<strong>目标：</strong>
-先让企业接受“AI 可以是一类员工”，而不是急着介绍产品模块。
-</p>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Future of Work / Universal AI Employee
-</div>
-
-<a target="_blank"
-href="https://www.ema.co/blog/agentic-ai/the-future-of-work-is-here-hire-ema-a-universal-ai-employee">
-官方内容 ↗
-</a>
-
-</div>
-
-<p>
-<strong>传播逻辑：</strong>
-先定义未来组织形态，再让 Ema 成为“AI Employee”这一概念的默认品牌联想。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜正式发布 Universal AI Employee
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Universal AI Employee
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_ema-universal-ai-employee-to-boost-enterprise-activity-7173710469361188866-Gc9V">
-LinkedIn 原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟡 TechCrunch Launch
-</div>
-
-<a target="_blank"
-href="https://techcrunch.com/2024/03/05/ema-a-universal-ai-employee-emerges-from-stealth-with-25m/">
-媒体报道 ↗
-</a>
-
-</div>
-
-<p>
-标题第一信息是“Universal AI Employee”，
-而不是 Agent Framework 或底层模型。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜从概念转向岗位
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 AI Employee Builder
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_meet-emas-ai-employee-builder-activity-7381364940932259841-AGss">
-LinkedIn 原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 AI Recruiter
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_recruiting-is-one-of-any-enterprises-most-activity-7378822864235577345-0_z3">
-LinkedIn 原帖 ↗
-</a>
-
-</div>
-
-<p>
-内容从：
-“What is an AI Employee?”
-变成：
-“What job can this AI Employee do?”
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<div class="grid grid2">
-
-<div class="good">
-<strong>可学</strong><br>
-先命名岗位，再解释技术。<br>
-Researcher、Analyst、Sales Teammate，
-比 Research Agent、Sales Agent 更像一个真实团队角色。
-</div>
-
-<div class="warning">
-<strong>不宜照搬</strong><br>
-避免把 AI Employee 传播成“替代人类员工”。
-JovaAI 更适合强调：
-Human + AI。
-</div>
-
-</div>
-
 </section>
 
+<!-- 11x -->
+<section id="11x">
+<div class="container">
+<div class="company-head"><div><h2>05｜11x</h2><p class="lead">Role + Outcome：把 AI Agent 直接卖成数字员工。</p></div><div class="num">02</div></div>
 
-
-<!-- 11X -->
-
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">02</div>
-
-<div class="company-title">
-
-<div class="kicker">
-11x｜岗位结果型
+<div class="grid">
+<div class="card">
+<h3>账号画像</h3>
+<p><span class="label">成立：</span>2022；2023 进入主要公开产品传播阶段</p>
+<p><span class="label">LinkedIn：</span><a target="_blank" href="https://www.linkedin.com/company/11x-ai/">11x</a></p>
+<p><span class="label">Founder：</span>Hasan Sukkar</p>
+<p><span class="label">叙事：</span>Digital Workers / AI SDR</p>
+<p><span class="label">总帖数：</span>未能可靠核验</p>
+</div>
+<div class="card">
+<h3>整体运营逻辑</h3>
+<p>把 Agent 角色化为 Alice，再不断将 Pipeline、Meetings、Opportunities 与角色绑定。</p>
+<p><span class="tag">AI SDR</span><span class="tag">Digital Labor</span><span class="tag">Outcome</span></p>
+</div>
 </div>
 
-<h2>
-把 Agent 变成销售岗位，并直接绑定 Pipeline
-</h2>
-
-<span class="badge">Digital Worker</span>
-<span class="badge">GTM</span>
-<span class="badge">ROI</span>
-
+<div class="post">
+<div class="post-head"><div class="post-title">Stage 1｜Today we are launching 11x.ai</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/hasansukkar_today-we-are-launching-11xai-11x-activity-7095779076992348161-__0z">Founder LinkedIn</a></div>
+<p><span class="label">Hook：</span>Today we are launching 11x.ai.</p>
+<p><span class="label">内容：</span>用 Digital Workers 和 Alice / AI SDR 定义公司，而不是 Sales Automation Tool。</p>
+<p><span class="label">结构：</span>重复劳动 → AI Worker → Alice → Future of Work。</p>
+<p><span class="label">受众：</span>GTM / Sales Leaders / Founder。</p>
+<p><span class="label">目的：</span>Awareness。</p>
+<p><span class="label">JovaAI：</span>“Meet Jova Researcher” 比 “AI research automation” 更有记忆点。</p>
 </div>
 
-<div class="score">
-★★★★★
+<div class="post">
+<div class="post-head"><div class="post-title">Stage 2｜Series B + Digital Worker Narrative</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/11x-ai_quick-update-from-11x-today-were-thrilled-activity-7261784619891515393-sA_s">LinkedIn 原帖</a></div>
+<p><span class="label">Hook：</span>融资只是入口，真正传播的是 “We code labor”。</p>
+<p><span class="label">结构：</span>里程碑 → 行业观点 → Digital Worker → 企业未来。</p>
+<p><span class="label">目的：</span>Trust + Category Leadership。</p>
+<p><span class="label">JovaAI：</span>产品 / 融资节点也必须重申“未来团队为什么需要 AI Teammates”。</p>
 </div>
 
+<div class="post">
+<div class="post-head"><div class="post-title">Stage 3｜0 → 40 Opportunities Generated by Alice</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/11x-ai_from-0-to-40-opportunities-generated-by-alice-activity-7174415154275610624-TWlc">LinkedIn 原帖</a></div>
+<p><span class="label">Hook：</span>结果数字第一屏出现。</p>
+<p><span class="label">结构：</span>Result → Alice → Execution → Pipeline impact。</p>
+<p><span class="label">目的：</span>Conversion。</p>
+<p><span class="label">JovaAI：</span>把 “research capability” 改写为 “X 小时完成原需 X 天的竞品研究”。</p>
 </div>
 
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank" href="https://www.linkedin.com/company/11x-ai/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>官网</th>
-<td>
-<a target="_blank" href="https://www.11x.ai/">
-11x.ai
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-<tr>
-<th>核心传播</th>
-<td>Digital Worker、Alice、GTM、Pipeline、ROI</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜先定义数字劳动力
+<div class="insight"><strong>11x 结论：</strong>最值得复制的是“岗位 + KPI”。长期账号不是不断解释 Alice，而是不断证明 Alice 在工作。</div>
 </div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Founder Launch Narrative
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/hasansukkar_today-we-are-launching-11xai-11x-activity-7095779076992348161-__0z">
-LinkedIn 原帖 ↗
-</a>
-
-</div>
-
-<p>
-企业不是需要更多工具，
-而是需要能够承担工作的 Digital Workers。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜Alice = AI SDR
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Alice
-</div>
-
-<a target="_blank"
-href="https://www.11x.ai/worker/alice">
-官方产品页 ↗
-</a>
-
-</div>
-
-<p>
-最核心传播技巧：
-不给用户一个抽象 Agent，
-直接给一个 SDR 岗位。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜岗位 → 业务结果
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 0 → 40 opportunities
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/11x-ai_from-0-to-40-opportunities-generated-by-alice-activity-7174415154275610624-TWlc">
-LinkedIn 原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Company Momentum / Series B
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/11x-ai_quick-update-from-11x-today-were-thrilled-activity-7261784619891515393-sA_s">
-LinkedIn 原帖 ↗
-</a>
-
-</div>
-
-<p>
-后期内容不再证明 Alice 是 AI SDR，
-而是证明 AI SDR 创造了什么销售结果。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<div class="quote">
-岗位名称 → 工作任务 → AI执行 → 业务结果
-</div>
-
 </section>
-
-
-
-<!-- CREWAI -->
-
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">03</div>
-
-<div class="company-title">
-
-<div class="kicker">
-CrewAI｜开发者生态型
-</div>
-
-<h2>
-开源框架先获得开发者，再升级企业 Agent Platform
-</h2>
-
-<span class="badge">Open Source</span>
-<span class="badge">Multi-Agent</span>
-<span class="badge">Enterprise</span>
-
-</div>
-
-<div class="score">
-★★★★☆
-</div>
-
-</div>
-
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/crewai-inc/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>GitHub</th>
-<td>
-<a target="_blank"
-href="https://github.com/crewAIInc/crewAI">
-crewAI
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Blog</th>
-<td>
-<a target="_blank"
-href="https://blog.crewai.com/">
-CrewAI Blog
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜社区与教育
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 crewAI Open Source
-</div>
-
-<a target="_blank"
-href="https://github.com/crewAIInc/crewAI">
-GitHub ↗
-</a>
-
-</div>
-
-<p>
-早期让用户“自己构建、自己试”，
-开源项目本身就是传播内容。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜Framework → Platform
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Leading Multi-Agent Platform
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/crewai-inc_crew-ai-the-leading-multi-agent-platform-activity-7256817763329998848-ijtZ">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Platform / IBM / Ecosystem
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/crewai-inc_crewai-building-the-agentic-future-together-activity-7258116551608840192-70a_">
-原帖 ↗
-</a>
-
-</div>
-
-<p>
-从开发 Agent 变成：
-组织如何构建、管理和扩展 AI Agent Teams。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜Production Proof
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 AI Agent in Production
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/crewai-inc_ai-agent-in-production-insights-from-the-activity-7274855161443848193-sxhr">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 CrewAI × Cloudera
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/crewai-inc_crewai-cloudera-ai-agents-with-precision-activity-7272646608184381440-fckJ">
-原帖 ↗
-</a>
-
-</div>
-
-<p>
-后期重点从“开发者喜欢”
-转到“企业生产环境能否使用”。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<p>
-可以学习模板库、Demo 库、教程、方法论。
-但如果主要用户不是开发者，
-不要让架构术语成为 LinkedIn 第一层信息。
-</p>
-
-</section>
-
-
 
 <!-- COGNITION -->
+<section id="cognition">
+<div class="container">
+<div class="company-head"><div><h2>06｜Cognition / Devin</h2><p class="lead">Demo-driven：先制造震撼，再进入真实采用。</p></div><div class="num">03</div></div>
 
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">04</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Cognition / Devin｜Demo爆发型
+<div class="card">
+<p><strong>成立：</strong>2023　<strong>LinkedIn：</strong>
+<a target="_blank" href="https://www.linkedin.com/company/cognition-ai-labs/">Cognition</a>　
+<strong>核心叙事：</strong>AI Software Engineer　
+<strong>总帖数：</strong>未能可靠核验</p>
 </div>
 
-<h2>
-把“Coding Assistant”升级成 AI Software Engineer
-</h2>
-
-<span class="badge">AI Engineer</span>
-<span class="badge">Demo</span>
-<span class="badge">Outcome</span>
-
+<div class="post">
+<div class="post-head"><div class="post-title">Stage 1｜Introducing Devin, the first AI software engineer</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_we-are-an-applied-ai-lab-focused-on-reasoning-activity-7173325502181543936-9eN5">LinkedIn 原帖</a></div>
+<p><span class="label">Hook：</span>The first AI software engineer。</p>
+<p><span class="label">结构：</span>职业身份 → 复杂任务 → Demo → Proof。</p>
+<p><span class="label">受众：</span>Developer / Engineering Leader。</p>
+<p><span class="label">目的：</span>Awareness + Viral Demo。</p>
+<p><span class="label">为什么有效：</span>把“coding assistant”直接抬升为“engineer”。</p>
+<p><span class="label">JovaAI：</span>用真实 research task 展示整个工作过程。</p>
 </div>
 
-<div class="score">
-★★★★★
+<div class="post">
+<div class="post-head"><div class="post-title">Stage 2｜Devin is generally available today</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_devin-is-generally-available-today-just-activity-7272310795651231746-DqUb">LinkedIn 原帖</a></div>
+<p><span class="label">结构：</span>Now available → 能做哪些真实任务 → 企业验证 → 使用邀请。</p>
+<p><span class="label">目的：</span>Launch + Activation。</p>
+<p><span class="label">JovaAI：</span>发布不要写 Version 1.0；写 “Give Jova a real business question”。</p>
 </div>
 
+<div class="post">
+<div class="post-head"><div class="post-title">Stage 3｜Devin fixes 10,000 hours of technical debt</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_devin-fixes-10000-hours-of-technical-debt-activity-7317612292576104450-_vZG">LinkedIn 原帖</a></div>
+<p><span class="label">Hook：</span>10,000 hours of technical debt。</p>
+<p><span class="label">结构：</span>巨大问题 → Customer → Devin execution → Outcome。</p>
+<p><span class="label">目的：</span>Trust + Conversion。</p>
+<p><span class="label">JovaAI：</span>客户故事第一句先给“时间 / 成果”，不要先介绍功能。</p>
 </div>
 
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/cognition-ai-labs/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Devin</th>
-<td>
-<a target="_blank"
-href="https://devin.ai/">
-devin.ai
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜定义 AI Engineer
+<div class="insight"><strong>Cognition 结论：</strong>注意力来自 Demo，理解来自职业身份，信任来自真实工作量和企业采用。</div>
 </div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Introducing Devin
-</div>
-
-<a target="_blank"
-href="https://www.cognition.ai/blog/introducing-devin">
-官方发布 ↗
-</a>
-
-</div>
-
-<p>
-不是 AI Coding Assistant，
-而是可以承担任务的 AI Software Engineer。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜任务全过程 Demo
-</div>
-
-<div class="body">
-
-<p>
-最核心传播：
-
-任务
-→ 规划
-→ 浏览资料
-→ 写代码
-→ Debug
-→ 提交结果。
-
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.cognition.ai/blog/introducing-devin">
-查看发布 Demo ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜用工作量和企业价值证明
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 10,000 hours technical debt
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/cognition-ai-labs_devin-fixes-10000-hours-of-technical-debt-activity-7317612292576104450-_vZG">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Devin Desktop
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/cognition-ai-labs_introducing-devin-desktop-the-next-generation-activity-7467658241997639680-w5K2">
-原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<div class="quote">
-Demo 不要展示“几个 Agent 图标”，
-要展示一个复杂任务从输入到最终交付的全过程。
-</div>
-
 </section>
-
-
 
 <!-- RELEVANCE -->
+<section id="relevance">
+<div class="container">
+<div class="company-head"><div><h2>07｜Relevance AI</h2><p class="lead">教育型增长：把 Agent → Agent Team → AI Workforce。</p></div><div class="num">04</div></div>
 
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">05</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Relevance AI｜AI Workforce型
+<div class="card">
+<p><strong>成立：</strong>2020　<strong>LinkedIn：</strong>
+<a target="_blank" href="https://www.linkedin.com/company/relevanceai/">Relevance AI</a>　
+<strong>叙事：</strong>The Home of Your AI Workforce</p>
 </div>
 
-<h2>
-从 Agent Builder 升级成“一支 AI 员工团队”
-</h2>
-
-<span class="badge">AI Workforce</span>
-<span class="badge">Agent Teams</span>
-<span class="badge">No-code</span>
-
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜The Home of Your AI Workforce</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/relevanceai_relevance-ai-the-home-of-your-ai-workforce-activity-7140507318156242947-3i7X">原帖</a></div>
+<p><strong>Hook：</strong>AI Workforce；<strong>结构：</strong>工具 → Agents → Workforce；<strong>目的：</strong>Category Education。</p>
+<p><strong>JovaAI：</strong>“Build your AI Research Team” 比 “Agent Builder” 更具组织想象力。</p>
 </div>
 
-<div class="score">
-★★★★★
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜Recruit Bosh, your AI BDR Agent</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/relevanceai_recruit-bosh-your-ai-bdr-agent-activity-7189444084971778048-yaWa">原帖</a></div>
+<p><strong>Hook：</strong>Recruit Bosh；<strong>结构：</strong>岗位痛点 → AI员工 → 职责 → CTA；<strong>目的：</strong>Demand Gen。</p>
+<p><strong>为什么有效：</strong>让抽象 Workforce 变成一个具体“同事”。</p>
 </div>
 
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜SafetyCulture × Bosh：3x Meetings</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/relevanceai_were-very-excited-to-finally-share-safetycultures-activity-7221264696962691072-iwUn">原帖</a></div>
+<p><strong>结构：</strong>Customer → Hire AI Agent → 3x result → Proof；<strong>目的：</strong>Trust + Conversion。</p>
+<p><strong>JovaAI：</strong>以后客户案例必须形成固定“Before / Teammate / After”栏目。</p>
 </div>
 
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/relevanceai/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Blog</th>
-<td>
-<a target="_blank"
-href="https://relevanceai.com/blog/">
-官方 Blog
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜Agent 教育 + 岗位
+<div class="insight"><strong>Relevance AI 结论：</strong>把大概念持续拆成角色、流程、客户结果，是最稳定的长期运营模式之一。</div>
 </div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Anatomy of an AI Agent
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_the-anatomy-of-an-ai-agent-activity-7163025477329240065-DnYB">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 BDR Agent
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_the-relevance-ai-bdr-agent-activity-7162960153292554240-sq-0">
-原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜Agent Builder → Workforce
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Building AI Tools
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_building-ai-tools-with-relevance-ai-activity-7207195159489355776-2gzt">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Building AI Agents
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_building-ai-agents-with-relevance-ai-activity-7218385974710476801-0Ih6">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Workforce Canvas
-</div>
-
-<a target="_blank"
-href="https://relevanceai.com/blog/introducing-workforce-the-visual-canvas-for-building-ai-teams">
-官方文章 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜客户“招聘”AI员工
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 SafetyCulture
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_were-very-excited-to-finally-share-safetycultures-activity-7221264696962691072-iwUn">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Recruit Bosh
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_recruit-bosh-your-ai-bdr-agent-activity-7189444084971778048-yaWa">
-原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<div class="quote">
-不要只展示单 Agent。
-展示一支 AI Team：
-Researcher → Analyst → Strategist → Writer。
-</div>
-
 </section>
 
+<!-- CREWAI -->
+<section id="crewai">
+<div class="container">
+<div class="company-head"><div><h2>08｜CrewAI</h2><p class="lead">Developer Education：教育就是分发。</p></div><div class="num">05</div></div>
 
+<div class="card">
+<p><strong>成立：</strong>2023　<strong>LinkedIn：</strong>
+<a target="_blank" href="https://www.linkedin.com/company/crewai-inc/">CrewAI</a>　
+<strong>Founder：</strong>João Moura　
+<strong>总帖数：</strong>需登录统计</p>
+</div>
+
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜The Leading Multi-Agent Platform</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/crewai-inc_crew-ai-the-leading-multi-agent-platform-activity-7256817763329998848-ijtZ">原帖</a></div>
+<p><strong>内容：</strong>Multi-Agent + 社区 / 课程 / 教育。<strong>目的：</strong>Developer Awareness。</p>
+<p><strong>JovaAI：</strong>可以做“AI Research Team 如何协作”的教育栏目。</p>
+</div>
+
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜Building the Agentic Future Together</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/crewai-inc_crewai-building-the-agentic-future-together-activity-7258116551608840192-70a_">原帖</a></div>
+<p><strong>结构：</strong>平台 + 合作 + 融资 + 课程 + 活动 → 一个 Agentic Ecosystem 故事。</p>
+<p><strong>目的：</strong>Momentum + Trust。</p>
+</div>
+
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜AI Agent in Production</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/crewai-inc_ai-agent-in-production-insights-from-the-activity-7274855161443848193-sxhr">原帖</a></div>
+<p><strong>结构：</strong>实验 → Production → 企业实践 → 趋势判断。</p>
+<p><strong>目的：</strong>Thought Leadership。</p>
+<p><strong>JovaAI：</strong>成熟后要从 Demo 教程升级为 “AI Teammates in Production”。</p>
+</div>
+
+<div class="insight"><strong>CrewAI 结论：</strong>长期增长不必全靠新闻；教程、报告、课程、社区本身就是内容供应链。</div>
+</div>
+</section>
 
 <!-- SIERRA -->
+<section id="sierra">
+<div class="container">
+<div class="company-head"><div><h2>09｜Sierra</h2><p class="lead">Founder-led Trust：高客单价企业 AI 的信任打法。</p></div><div class="num">06</div></div>
 
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">06</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Sierra｜企业信任型
+<div class="card">
+<p><strong>成立：</strong>2023　<strong>Founder：</strong>Bret Taylor / Clay Bavor　
+<strong>账号特点：</strong>Founder 个人账号承担重要思想领导力。</p>
 </div>
 
-<h2>
-解决“企业敢不敢让 AI 代表自己的品牌”
-</h2>
-
-<span class="badge">Enterprise</span>
-<span class="badge">CX</span>
-<span class="badge">Trust</span>
-
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜Meet Sierra</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/brettaylor_meet-sierra-the-conversational-ai-platform-activity-7163124651538268160-0oWj">Founder LinkedIn</a></div>
+<p><strong>Hook：</strong>Meet Sierra, the conversational AI platform for businesses.</p>
+<p><strong>结构：</strong>行业变化 → Why now → Sierra → Customer proof。</p>
+<p><strong>JovaAI：</strong>Founder 应承担“为什么未来工作需要 AI Teammates”的表达。</p>
 </div>
 
-<div class="score">
-★★★★★
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜The Agent Development Life Cycle</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/brettaylor_the-agent-development-life-cycle-activity-7203536476897243137-r56s">Founder LinkedIn</a></div>
+<p><strong>Hook：</strong>AI agents break the rules we expect from software.</p>
+<p><strong>结构：</strong>新技术问题 → 企业风险 → 新方法论。</p>
+<p><strong>目的：</strong>Trust + Thought Leadership。</p>
 </div>
 
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜Introducing Ghostwriter</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/brettaylor_today-sierra-is-releasing-ghostwriter-our-activity-7442624473176080385-tqi6">Founder LinkedIn</a></div>
+<p><strong>结构：</strong>产品发布 → 更大的软件趋势 → 未来愿景。</p>
+<p><strong>JovaAI：</strong>成熟期功能更新要被包装成工作方式变化，而不是 changelog。</p>
 </div>
 
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/sierra/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Blog</th>
-<td>
-<a target="_blank"
-href="https://sierra.ai/blog">
-Sierra Blog
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜CX 为什么需要升级
+<div class="insight"><strong>Sierra 结论：</strong>Founder 不只是流量来源，而是帮助企业解释风险、方法和未来，从而缩短信任建立过程。</div>
 </div>
-
-<div class="body">
-
-<p>
-传播不是从 Agent 技术出发，
-而从企业客户体验问题出发。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜创始人 + 产品 + 客户
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Introducing Sierra
-</div>
-
-<a target="_blank"
-href="https://sierra.ai/blog/introducing-sierra">
-官方发布 ↗
-</a>
-
-</div>
-
-<p>
-发布时同时建立：
-Founder credibility、
-客户验证、
-企业定位。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜合作 + 企业信任
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Sierra Blog / Customer Updates
-</div>
-
-<a target="_blank"
-href="https://sierra.ai/blog">
-官方内容中心 ↗
-</a>
-
-</div>
-
-<p>
-成熟阶段核心：
-哪些品牌已经放心让 Agent 接触真实客户。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<p>
-持续发：
-权限、执行日志、人工审核、数据边界、错误处理和管理能力。
-</p>
-
 </section>
-
-
 
 <!-- DECAGON -->
+<section id="decagon">
+<div class="container">
+<div class="company-head"><div><h2>10｜Decagon</h2><p class="lead">Vertical Positioning：先占 CX，再扩张 Agent 心智。</p></div><div class="num">07</div></div>
 
-<section class="page company">
+<div class="card"><p><strong>成立：</strong>2023　<strong>LinkedIn：</strong>
+<a target="_blank" href="https://www.linkedin.com/company/decagon-ai/">Decagon</a>　
+<strong>叙事：</strong>AI Concierge / Customer Experience</p></div>
 
-<div class="company-header">
-
-<div class="company-num">07</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Decagon｜垂直场景型
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜Guide to Generative AI Agents</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/decagon-ai_decagons-guide-to-generative-ai-agents-activity-7239294017354526721-LVTS">原帖</a></div>
+<p><strong>Hook：</strong>What exactly is an AI agent?</p>
+<p><strong>目标：</strong>先教育市场，而不是直接推销。</p>
+<p><strong>JovaAI：</strong>可做 “What is an AI Research Teammate?”。</p>
 </div>
 
-<h2>
-不抢“通用 Agent”，先占据 Customer Experience
-</h2>
-
-<span class="badge">CX</span>
-<span class="badge">AI Concierge</span>
-<span class="badge">Vertical</span>
-
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜Introducing the AI Agent Engine</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/decagon-ai_were-excited-to-share-the-ai-agent-engine-activity-7266867966284050432-Oft9">原帖</a></div>
+<p><strong>结构：</strong>部署挑战 → 经验 → 方法论 → 产品。</p>
+<p><strong>为什么有效：</strong>公司从“卖产品”升级为“知道企业如何成功部署 Agent”。</p>
 </div>
 
-<div class="score">
-★★★★★
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜The AI Concierge for Every Customer</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/decagon-ai_decagon-the-ai-concierge-for-every-customer-activity-7422354252926345216-Hz7X">原帖</a></div>
+<p><strong>结构：</strong>Category claim → Enterprise customers → Scale → Trust。</p>
+<p><strong>JovaAI：</strong>后期通过行业客户库建立 Social Proof。</p>
 </div>
 
+<div class="insight"><strong>Decagon 结论：</strong>不必一开始争夺“万能 Agent”；先成为某个高价值场景的默认答案。</div>
 </div>
-
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/decagon-ai/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>官网</th>
-<td>
-<a target="_blank"
-href="https://decagon.ai/">
-decagon.ai
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜先证明传统 Bot 不够
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Generative AI Customer Support
-</div>
-
-<a target="_blank"
-href="https://decagon.ai/blog/generative-ai-customer-support">
-官方文章 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜定义“好的 CX Agent”
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Not all AI agents are created equal
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/decagon-ai_not-all-ai-agents-for-cx-are-created-equal-activity-7346206637478551552-ecj-">
-原帖 ↗
-</a>
-
-</div>
-
-<p>
-不是说自己“也有 Agent”，
-而是主动制定 Agent 的判断标准。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜案例 + 生态
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Five9 Integration
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/decagon-ai_best-in-class-ccaas-meet-best-in-class-agentic-activity-7472314557567365124-GT8g">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Customer Stories
-</div>
-
-<a target="_blank"
-href="https://decagon.ai/case-studies">
-案例中心 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<h3>对 JovaAI 的参考</h3>
-
-<p>
-早期不要同时打 20 个能力。
-先选一个岗位或者高价值任务，
-让市场记住 JovaAI 在这个场景最强。
-</p>
-
 </section>
-
-
 
 <!-- MAISA -->
+<section id="maisa">
+<div class="container">
+<div class="company-head"><div><h2>11｜Maisa AI</h2><p class="lead">Trust-first：先解决企业“不敢用”。</p></div><div class="num">08</div></div>
 
-<section class="page company">
+<div class="card"><p><strong>成立：</strong>2024　
+<strong>LinkedIn：</strong><a target="_blank" href="https://www.linkedin.com/company/maisa-agentic-process-automation/">Maisa</a>　
+<strong>叙事：</strong>Trustworthy Digital Workers</p></div>
 
-<div class="company-header">
-
-<div class="company-num">08</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Maisa｜可信执行型
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜Breaking the Black Box</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_breaking-the-black-box-how-maisa-ai-ensures-activity-7302758060559638528-dOQv">原帖</a></div>
+<p><strong>Hook：</strong>Breaking the Black Box。</p>
+<p><strong>结构：</strong>不可解释 → 企业风险 → Traceability → Trust。</p>
+<p><strong>JovaAI：</strong>研究产品天然适合强调来源、证据、可追踪过程。</p>
 </div>
 
-<h2>
-Agent 不仅要工作，还要证明它是怎么工作的
-</h2>
-
-<span class="badge">Trust</span>
-<span class="badge">Digital Worker</span>
-<span class="badge">Governance</span>
-
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜Enterprise AI / Funding Milestone</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_enterpriseai-digitaltransformation-agenticai-activity-7366730764069113858-qgMl">原帖</a></div>
+<p><strong>结构：</strong>企业 AI 失败问题 → Maisa thesis → 外部验证。</p>
+<p><strong>目的：</strong>Authority + Trust。</p>
 </div>
 
-<div class="score">
-★★★★☆
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜Are AI Agents Ready for BFSI?</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_are-ai-agents-ready-for-the-banking-financial-activity-7340703382644363264-AuLi">原帖</a></div>
+<p><strong>结构：</strong>行业问题 → 高风险要求 → Agent 应用 → 专业判断。</p>
+<p><strong>JovaAI：</strong>后期可发展 Finance / Consulting / Strategy 专题内容。</p>
 </div>
 
+<div class="insight"><strong>Maisa 结论：</strong>差异化不是“AI 做得更多”，而是“企业敢把更重要的工作交给 AI”。</div>
 </div>
-
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/maisa-agentic-process-automation/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>官网</th>
-<td>
-<a target="_blank"
-href="https://maisa.ai/">
-maisa.ai
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜AI可靠性问题
-</div>
-
-<div class="body">
-
-<p>
-企业并不是不知道 AI 强，
-而是不确定能不能把关键流程交给它。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://maisa.ai/">
-官方定位 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜Trusted Digital Worker
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Funding + Product Narrative
-</div>
-
-<a target="_blank"
-href="https://maisa.ai/agentic-insights/maisa-raises-25m-from-creandum-and-forgepoint">
-官方内容 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜进入复杂企业流程
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Agentic Insights
-</div>
-
-<a target="_blank"
-href="https://maisa.ai/agentic-insights">
-内容中心 ↗
-</a>
-
-</div>
-
-<p>
-后期核心从 Agent 智力
-转向可控、可追踪、可管理。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
 </section>
-
-
 
 <!-- LINDY -->
+<section id="lindy">
+<div class="container">
+<div class="company-head"><div><h2>12｜Lindy</h2><p class="lead">Low-friction：用日常工作让 AI Employee 变得容易理解。</p></div><div class="num">09</div></div>
 
-<section class="page company">
+<div class="card"><p><strong>成立：</strong>2023　
+<strong>LinkedIn：</strong><a target="_blank" href="https://www.linkedin.com/company/lindyai/">Lindy</a>　
+<strong>叙事：</strong>AI Employee / AI Assistant</p></div>
 
-<div class="company-header">
-
-<div class="company-num">09</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Lindy｜低门槛场景型
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜Announcing Lindy.ai</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/lindyai_excited-to-announce-lindyai-the-ai-assistant-activity-7044339101784801280-X1Pj">原帖</a></div>
+<p><strong>Hook：</strong>The AI assistant putting your life on autopilot。</p>
+<p><strong>结构：</strong>Email / Calendar / Meeting 等日常痛点 → AI Assistant。</p>
+<p><strong>JovaAI：</strong>先讲工作，而不是 architecture。</p>
 </div>
 
-<h2>
-把 Agent 讲成人人都懂的 AI 同事
-</h2>
-
-<span class="badge">AI Assistant</span>
-<span class="badge">Use Case</span>
-<span class="badge">Templates</span>
-
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜AI Employee Positioning Upgrade</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/lindyai_lindyai-aiagents-automation-activity-7358180923214868481-OSGO">原帖</a></div>
+<p><strong>核心：</strong>Assistant → Agent → Employee。</p>
+<p><strong>为什么有效：</strong>升级的是用户认知，而不只是功能集合。</p>
 </div>
 
-<div class="score">
-★★★★☆
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜April Product Update</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/lindyai_just-launched-lindys-april-2025-update-activity-7318697935385378817-hQDa">原帖</a></div>
+<p><strong>目的：</strong>Retention + Engagement。</p>
+<p><strong>运营价值：</strong>固定产品更新让成熟账号拥有稳定内容供应，而不是依赖大新闻。</p>
+<p><strong>JovaAI：</strong>可设 “Jova AI Team Monthly Update”。</p>
 </div>
 
+<div class="insight"><strong>Lindy 结论：</strong>降低 Agent 的认知门槛，本身就是营销优势。</div>
 </div>
-
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/lindyai/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Blog</th>
-<td>
-<a target="_blank"
-href="https://www.lindy.ai/blog">
-Lindy Blog
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Changelog</th>
-<td>
-<a target="_blank"
-href="https://www.lindy.ai/changelog">
-产品更新
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜先讲每天浪费的时间
-</div>
-
-<div class="body">
-
-<p>
-邮箱、会议、日程、销售跟进。
-用户先看到自己的工作痛点，
-再看到 AI。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜Assistant → Employee
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Lindy 3.0
-</div>
-
-<a target="_blank"
-href="https://www.lindy.ai/blog/lindy-3-0">
-官方发布 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜Use Case 内容库
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 AI Agent Use Cases
-</div>
-
-<a target="_blank"
-href="https://www.lindy.ai/blog/ai-agent-use-cases">
-官方内容 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Product Update
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/lindyai_just-launched-lindys-april-2025-update-activity-7318697935385378817-hQDa">
-原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 </section>
-
-
 
 <!-- MAVEN -->
+<section id="maven">
+<div class="container">
+<div class="company-head"><div><h2>13｜Maven AGI</h2><p class="lead">Outcome-first：最终把 AI 转成企业指标。</p></div><div class="num">10</div></div>
 
-<section class="page company">
+<div class="card"><p><strong>成立：</strong>2023　
+<strong>LinkedIn：</strong><a target="_blank" href="https://www.linkedin.com/company/mavenagi/">Maven AGI</a>　
+<strong>核心受众：</strong>CX / Support / Enterprise Operations</p></div>
 
-<div class="company-header">
-
-<div class="company-num">10</div>
-
-<div class="company-title">
-
-<div class="kicker">
-Maven AGI｜ROI案例型
+<div class="post"><div class="post-head"><div class="post-title">Stage 1｜Maven AGI Launch</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/jcorbin01_proud-to-announce-the-launch-of-maven-agis-activity-7265003642053615618-FR1L">Founder LinkedIn</a></div>
+<p><strong>结构：</strong>Customer support problem → Enterprise AI → Customer validation。</p>
+<p><strong>目的：</strong>Awareness + Trust。</p>
+<p><strong>JovaAI：</strong>从具体业务问题开场，比介绍 Agent platform 更有采购语境。</p>
 </div>
 
-<h2>
-成熟阶段不再卖 Agent，卖企业指标
-</h2>
-
-<span class="badge">Enterprise CX</span>
-<span class="badge">ROI</span>
-<span class="badge">Case Study</span>
-
+<div class="post"><div class="post-head"><div class="post-title">Stage 2｜Enterprise AI / Customer Outcome</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/mavenagi_mavenagi-activity-7237496795646361604-mw8Q">原帖</a></div>
+<p><strong>结构：</strong>Challenge → AI Agent → Autonomous resolution → Business impact。</p>
+<p><strong>目的：</strong>Conversion。</p>
 </div>
 
-<div class="score">
-★★★★☆
+<div class="post"><div class="post-head"><div class="post-title">Stage 3｜2025 Was Loud — Customer Impact</div>
+<a class="btn" target="_blank" href="https://www.linkedin.com/posts/mavenagi_2025-was-loud-ai-hype-everywhere-bold-activity-7411864010154799104-YjgV">原帖</a></div>
+<p><strong>Hook：</strong>2025 was loud. AI hype everywhere...</p>
+<p><strong>结构：</strong>行业 hype → 我们选择 delivery → Customers → Metrics → Growth。</p>
+<p><strong>为什么有效：</strong>把融资和增长放到“我们已经交付结果”的叙事之后。</p>
+<p><strong>JovaAI：</strong>成熟阶段年度总结优先写任务量、时间节省和客户结果。</p>
 </div>
 
+<div class="insight"><strong>Maven AGI 结论：</strong>真正成熟的 AI B2B 内容，最后都会回到数字。</div>
 </div>
-
-
-<h3>账号档案</h3>
-
-<table>
-
-<tr>
-<th>LinkedIn</th>
-<td>
-<a target="_blank"
-href="https://www.linkedin.com/company/mavenagi/">
-官方账号
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Resources</th>
-<td>
-<a target="_blank"
-href="https://www.mavenagi.com/resources">
-资源中心
-</a>
-</td>
-</tr>
-
-<tr>
-<th>累计帖子</th>
-<td>未可靠核验</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH｜CX成本和效率问题
-</div>
-
-<div class="body">
-
-<p>
-先从客户服务团队的业务问题进入，
-而不是从模型架构进入。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH｜Enterprise AI Platform
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 Founder Launch
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/jcorbin01_proud-to-announce-the-launch-of-maven-agis-activity-7265003642053615618-FR1L">
-原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH｜客户 + 报告
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟢 CX Report
-</div>
-
-<a target="_blank"
-href="https://www.linkedin.com/posts/mavenagi_a-new-maven-agi-report-drawing-on-more-than-activity-7483573851801427968-nh2B">
-原帖 ↗
-</a>
-
-</div>
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 Resources / Customer Stories
-</div>
-
-<a target="_blank"
-href="https://www.mavenagi.com/resources">
-官方资源 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 </section>
 
+<section id="playbook">
+<div class="container">
+<h2>14｜JovaAI LinkedIn 可复制 Playbook</h2>
 
-
-<!-- CHINA -->
-
-<section class="page" id="china">
-
-<div class="eyebrow">
-05 CHINA COMPETITORS
-</div>
-
-<h2>
-国内 4 家｜重点观察官方内容生态，而不是“平台列表越长越好”
-</h2>
-
-<div class="warning">
-
-微信公众号、视频号、知乎、抖音、小红书、Bilibili、微博、
-头条、搜狐、百家号等渠道，
-
-只有能确认官方身份的，
-才计入“官方账号”。
-
-媒体转载、新闻、个人号，
-不等同企业官方社媒运营。
-
-</div>
-
-</section>
-
-
-
-<!-- BETTERYEAH -->
-
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">11</div>
-
-<div class="company-title">
-
-<div class="kicker">
-BetterYeah｜企业场景教育型
-</div>
-
-<h2>
-国内传播重点是“怎么落地到业务”
-</h2>
-
-<span class="badge">企业 Agent</span>
-<span class="badge">场景</span>
-<span class="badge">知识库</span>
-
-</div>
-
-<div class="score">
-★★★★★
-</div>
-
-</div>
-
-
-<h3>官方阵地</h3>
-
+<h3>建议的三阶段内容策略</h3>
 <table>
-
+<tr><th>阶段</th><th>核心目标</th><th>主要内容</th><th>参考竞品</th></tr>
 <tr>
-<th>官网</th>
-<td>
-<a target="_blank"
-href="https://www.betteryeah.com/">
-betteryeah.com
-</a>
-</td>
+<td>Build Awareness</td>
+<td>让市场记住 JovaAI 是谁</td>
+<td>AI Teammate、行业观点、角色介绍、任务 Demo</td>
+<td>Ema / 11x / Cognition</td>
 </tr>
-
 <tr>
-<th>Blog</th>
-<td>
-<a target="_blank"
-href="https://www.betteryeah.com/blog/">
-官方 Blog
-</a>
-</td>
+<td>Launch Momentum</td>
+<td>形成连续传播事件</td>
+<td>发布、Founder POV、Demo、合作、外部背书</td>
+<td>Sierra / CrewAI / 11x</td>
 </tr>
-
 <tr>
-<th>微信生态</th>
-<td>官网存在入口；稳定 Web URL 建议微信内二次核验</td>
+<td>Always-on Growth</td>
+<td>持续教育 + Trust + Conversion</td>
+<td>客户案例、ROI、行业报告、工作流、产品更新</td>
+<td>Relevance / Decagon / Maven</td>
 </tr>
-
-<tr>
-<th>知乎 / 抖音 / 小红书</th>
-<td>未确认稳定官方主页，不把转载计为官方运营</td>
-</tr>
-
 </table>
 
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH
-</div>
-
-<div class="body">
-
-<p>
-教育企业：
-Chatbot、Copilot 与进入业务流程的 Agent 有什么区别。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.betteryeah.com/blog/">
-官方内容中心 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH
-</div>
-
-<div class="body">
-
-<p>
-创建 Agent
-→ 企业知识
-→ 工具连接
-→ 业务执行。
-
-国内客户比纯概念更重视“怎么落地”。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://ai-docs.betteryeah.com/">
-官方文档 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH
-</div>
-
-<div class="body">
-
-<p>
-行业解决方案、企业案例、融资与合作
-承担主要信任建设。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.betteryeah.com/blog/">
-案例 / Blog ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- XBOT -->
-
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">12</div>
-
-<div class="company-title">
-
-<div class="kicker">
-澜码科技 / AskXBOT｜知识资产化型
-</div>
-
-<h2>
-把企业专家经验转化为可复用 Agent
-</h2>
-
-<span class="badge">Expert Agent</span>
-<span class="badge">Knowledge</span>
-<span class="badge">Enterprise</span>
-
-</div>
-
-<div class="score">
-★★★★★
-</div>
-
-</div>
-
-
-<h3>官方阵地</h3>
-
-<table>
-
-<tr>
-<th>官网</th>
-<td>
-<a target="_blank"
-href="https://www.xbotspace.com/">
-xbotspace.com
-</a>
-</td>
-</tr>
-
-<tr>
-<th>产品</th>
-<td>
-<a target="_blank"
-href="https://www.xbotspace.com/product">
-AskXBOT
-</a>
-</td>
-</tr>
-
-<tr>
-<th>知乎代表内容</th>
-<td>
-<a target="_blank"
-href="https://zhuanlan.zhihu.com/p/673419328">
-AskXBOT 发布相关内容
-</a>
-</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH
-</div>
-
-<div class="body">
-
-<p>
-企业知识分散、
-专家经验无法规模复制，
-构成产品存在理由。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.xbotspace.com/">
-官网 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟡 AskXBOT发布相关内容
-</div>
-
-<a target="_blank"
-href="https://zhuanlan.zhihu.com/p/673419328">
-代表链接 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH
-</div>
-
-<div class="body">
-
-<p>
-行业场景、专家 Agent、企业知识复用
-成为主要商业内容。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.xbotspace.com/product">
-产品案例 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- KUAFU -->
-
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">13</div>
-
-<div class="company-title">
-
-<div class="kicker">
-跨赴科技 / KUAFU AI｜结果 Demo 型
-</div>
-
-<h2>
-传播重点是“一句话输入 → 可运行结果”
-</h2>
-
-<span class="badge">Demo</span>
-<span class="badge">Build</span>
-<span class="badge">Multi-Agent</span>
-
-</div>
-
-<div class="score">
-★★★★☆
-</div>
-
-</div>
-
-
-<h3>公开官方阵地</h3>
-
-<table>
-
-<tr>
-<th>官网</th>
-<td>
-<a target="_blank"
-href="https://www.kuafuai.net/">
-kuafuai.net
-</a>
-</td>
-</tr>
-
-<tr>
-<th>GitHub</th>
-<td>
-<a target="_blank"
-href="https://github.com/kuafuai/aipexbase">
-AiPexBase
-</a>
-</td>
-</tr>
-
-<tr>
-<th>其他国内平台</th>
-<td>未确认稳定官方账号，不以媒体转载替代</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH
-</div>
-
-<div class="body">
-
-<p>
-先建立：
-复杂工作也可以被 Agent 拆解执行。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.kuafuai.net/">
-官网 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH
-</div>
-
-<div class="body">
-
-<p>
-核心传播形式应是视觉 Demo：
-任务 → 执行 → 结果。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.kuafuai.net/">
-官方产品入口 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🔵 AiPexBase
-</div>
-
-<a target="_blank"
-href="https://github.com/kuafuai/aipexbase">
-GitHub ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- YOOLEE -->
-
-<section class="page company">
-
-<div class="company-header">
-
-<div class="company-num">14</div>
-
-<div class="company-title">
-
-<div class="kicker">
-元理智能 / Yoolee AI｜早期新品类型
-</div>
-
-<h2>
-技术路线要绑定到“未来企业组织”
-</h2>
-
-<span class="badge">Enterprise Agent</span>
-<span class="badge">RL</span>
-<span class="badge">Early Stage</span>
-
-</div>
-
-<div class="score">
-★★★★☆
-</div>
-
-</div>
-
-
-<h3>公开传播</h3>
-
-<table>
-
-<tr>
-<th>官方社媒</th>
-<td>稳定公开样本不足</td>
-</tr>
-
-<tr>
-<th>代表外部内容</th>
-<td>
-<a target="_blank"
-href="https://m.36kr.com/p/3522626364676485">
-36氪报道
-</a>
-</td>
-</tr>
-
-<tr>
-<th>Growth证据</th>
-<td>公司仍较早期，不强行虚构成熟客户案例</td>
-</tr>
-
-</table>
-
-
-<div class="phase-grid">
-
-<div class="phase pre">
-
-<div class="head">
-PRE-LAUNCH
-</div>
-
-<div class="body">
-
-<p>
-技术趋势、AI Agent、商业强化学习等内容
-承担市场认知教育。
-</p>
-
-</div>
-
-</div>
-
-
-<div class="phase launch">
-
-<div class="head">
-LAUNCH
-</div>
-
-<div class="body">
-
-<div class="evidence">
-
-<div class="evidence-title">
-🟡 公司 / 融资 / 创始人信号
-</div>
-
-<a target="_blank"
-href="https://m.36kr.com/p/3522626364676485">
-代表报道 ↗
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="phase growth">
-
-<div class="head">
-GROWTH
-</div>
-
-<div class="body">
-
-<p>
-公开证据暂不足。
-这一阶段保留“样本不足”，
-不为了完成表格而虚构客户案例。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- COMPARE -->
-
-<section class="page" id="compare">
-
-<div class="eyebrow">
-06 CROSS-COMPANY PATTERNS
-</div>
-
-<h2>
-横向比较：6 种最值得 JovaAI 借鉴的内容模型
-</h2>
-
-
-<table>
-
-<thead>
-
-<tr>
-<th>内容模型</th>
-<th>代表公司</th>
-<th>内容逻辑</th>
-<th>JovaAI用途</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td><strong>新品类创造</strong></td>
-<td>Ema / Relevance AI / 元理</td>
-<td>先讲未来工作，再讲产品</td>
-<td>AI Workforce品牌</td>
-</tr>
-
-<tr>
-<td><strong>岗位结果</strong></td>
-<td>11x / Lindy</td>
-<td>角色 → 工作 → 结果</td>
-<td>AI Teammate</td>
-</tr>
-
-<tr>
-<td><strong>Demo展示</strong></td>
-<td>Cognition / 跨赴</td>
-<td>Task → Execute → Result</td>
-<td>短视频 / GIF</td>
-</tr>
-
-<tr>
-<td><strong>企业信任</strong></td>
-<td>Sierra / Maisa / Maven</td>
-<td>可控 + 客户 + 结果</td>
-<td>企业采购</td>
-</tr>
-
-<tr>
-<td><strong>垂直场景</strong></td>
-<td>Decagon / BetterYeah</td>
-<td>一个流程打透</td>
-<td>早期切入</td>
-</tr>
-
-<tr>
-<td><strong>生态 / 方法论</strong></td>
-<td>CrewAI / 澜码</td>
-<td>教程、模板、知识资产</td>
-<td>长期内容资产</td>
-</tr>
-
-</tbody>
-
-</table>
-
-
-
-<h3>三阶段认知变化</h3>
-
-<table>
-
-<thead>
-
-<tr>
-<th>阶段</th>
-<th>用户问题</th>
-<th>内容任务</th>
-<th>JovaAI 应该发什么</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td><strong>Pre-launch</strong></td>
-<td>为什么需要它？</td>
-<td>行业变化 / 旧工作方式问题</td>
-<td>Why AI Teammates</td>
-</tr>
-
-<tr>
-<td><strong>Launch</strong></td>
-<td>它是什么？</td>
-<td>岗位命名 / Demo / 产品发布</td>
-<td>Meet Jova Researcher</td>
-</tr>
-
-<tr>
-<td><strong>Growth</strong></td>
-<td>为什么相信你？</td>
-<td>客户 / ROI / 信任 / 合作</td>
-<td>Before → AI Team → After</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</section>
-
-
-
-<!-- PLAYBOOK -->
-
-<section class="page" id="playbook">
-
-<div class="eyebrow">
-07 JOVAAI PLAYBOOK
-</div>
-
-<h2>
-JovaAI 海外 LinkedIn 运营 SOP
-</h2>
-
-
-<h3>账号核心叙事</h3>
-
-<div class="quote">
-JovaAI helps business teams build AI teammates that research, analyze and execute work together.
-</div>
-
-
-<table>
-
-<thead>
-
-<tr>
-<th>层级</th>
-<th>建议表达</th>
-<th>作用</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td>品牌</td>
-<td>Build your AI workforce</td>
-<td>品类占位</td>
-</tr>
-
-<tr>
-<td>产品</td>
-<td>AI teammates for real business work</td>
-<td>业务理解</td>
-</tr>
-
-<tr>
-<td>角色</td>
-<td>Researcher / Analyst / Sales Teammate</td>
-<td>岗位认知</td>
-</tr>
-
-<tr>
-<td>证据</td>
-<td>Task → AI Team → Result</td>
-<td>证明可执行</td>
-</tr>
-
-</tbody>
-
-</table>
-
-
-
-<h3>建议内容结构</h3>
-
-<div class="grid grid3">
-
+<h3>Template 01｜Meet Your AI Teammate</h3>
 <div class="card">
-
-<h4>30% 品类教育</h4>
-
-<p>
-AI Employee、AI Workforce、Human + AI。
+<p><strong>参考：</strong>
+<a target="_blank" href="https://www.linkedin.com/posts/hasansukkar_today-we-are-launching-11xai-11x-activity-7095779076992348161-__0z">11x Founder Launch</a> /
+<a target="_blank" href="https://www.linkedin.com/posts/relevanceai_recruit-bosh-your-ai-bdr-agent-activity-7189444084971778048-yaWa">Relevance AI Bosh</a>
 </p>
+<pre>
+Meet Jova Researcher — your AI teammate for market intelligence.
 
+Give it a business question.
+
+It researches the market,
+tracks competitors,
+compares evidence,
+and turns the work into a decision-ready report.
+
+Not another search tool.
+A teammate that owns the research workflow.
+</pre>
 </div>
 
+<h3>Template 02｜Task Demo</h3>
 <div class="card">
-
-<h4>25% Demo</h4>
-
-<p>
-任务输入、Agent 分工、执行和结果。
+<p><strong>参考：</strong>
+<a target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_we-are-an-applied-ai-lab-focused-on-reasoning-activity-7173325502181543936-9eN5">Cognition / Devin</a>
 </p>
+<pre>
+We gave Jova one task:
 
+"Analyze the 10 fastest-growing AI Agent companies
+and explain how their positioning changed."
+
+Jova:
+1. Found the evidence
+2. Structured the competitors
+3. Compared the narratives
+4. Built the report
+
+Input → Work → Deliverable.
+</pre>
 </div>
 
+<h3>Template 03｜Customer Result Story</h3>
 <div class="card">
-
-<h4>20% Use Case / 案例</h4>
-
-<p>
-岗位、工作流、客户结果。
+<p><strong>参考：</strong>
+<a target="_blank" href="https://www.linkedin.com/posts/relevanceai_were-very-excited-to-finally-share-safetycultures-activity-7221264696962691072-iwUn">Relevance AI</a> /
+<a target="_blank" href="https://www.linkedin.com/posts/11x-ai_from-0-to-40-opportunities-generated-by-alice-activity-7174415154275610624-TWlc">11x</a>
 </p>
-
-</div>
-
-<div class="card">
-
-<h4>15% Founder / 行业观点</h4>
-
-<p>
-未来工作、组织变化、Agent趋势。
-</p>
-
-</div>
-
-<div class="card">
-
-<h4>10% 产品与公司动态</h4>
-
-<p>
-发布、合作、团队、版本。
-</p>
-
-</div>
-
-<div class="card">
-
-<h4>贯穿：Trust</h4>
-
-<p>
-权限、审核、日志、数据、治理。
-</p>
-
-</div>
-
-</div>
-
-<p class="muted small">
-上述比例是针对 JovaAI 的运营建议，
-并非对竞品全部历史帖子做精确样本编码得到的统计值。
-</p>
-
-
-
-<h3>建议每周节奏</h3>
-
-<table>
-
-<thead>
-
-<tr>
-<th>时间</th>
-<th>内容</th>
-<th>参考竞品</th>
-<th>目的</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td>周一</td>
-<td>行业观点</td>
-<td>Ema / Relevance</td>
-<td>品类教育</td>
-</tr>
-
-<tr>
-<td>周三</td>
-<td>AI岗位 / Employee</td>
-<td>11x / Lindy</td>
-<td>理解产品</td>
-</tr>
-
-<tr>
-<td>周五</td>
-<td>任务 Demo</td>
-<td>Cognition / CrewAI</td>
-<td>证明能力</td>
-</tr>
-
-<tr>
-<td>每2周</td>
-<td>Enterprise Trust</td>
-<td>Sierra / Maisa</td>
-<td>建立信任</td>
-</tr>
-
-<tr>
-<td>每月</td>
-<td>客户 / ROI</td>
-<td>Decagon / Maven</td>
-<td>商业证明</td>
-</tr>
-
-</tbody>
-
-</table>
-
-
-
-<h3>180 天内容路线</h3>
-
-<table>
-
-<thead>
-
-<tr>
-<th>月</th>
-<th>核心任务</th>
-<th>主要内容</th>
-<th>用户认知</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td>M1</td>
-<td>建立新品类</td>
-<td>Why AI Teammates</td>
-<td>“这不是普通 AI 工具”</td>
-</tr>
-
-<tr>
-<td>M2</td>
-<td>岗位化</td>
-<td>Meet Jova Researcher</td>
-<td>“我知道它负责什么”</td>
-</tr>
-
-<tr>
-<td>M3</td>
-<td>证明能力</td>
-<td>真实任务 Demo</td>
-<td>“它真的能做事”</td>
-</tr>
-
-<tr>
-<td>M4</td>
-<td>证明结果</td>
-<td>案例 / Before-After</td>
-<td>“有业务价值”</td>
-</tr>
-
-<tr>
-<td>M5</td>
-<td>建立信任</td>
-<td>权限 / 管理 / 治理</td>
-<td>“企业可以放心用”</td>
-</tr>
-
-<tr>
-<td>M6</td>
-<td>品类领导力</td>
-<td>AI Workforce Report</td>
-<td>“JovaAI代表这个方向”</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</section>
-
-
-
-<!-- TEMPLATE LIBRARY -->
-
-<section class="page" id="templates">
-
-<div class="eyebrow">
-08 READY-TO-USE TEMPLATES
-</div>
-
-<h2>
-JovaAI LinkedIn 发帖模板库｜竞品原帖直接放在模板旁边
-</h2>
-
-
-<div class="callout">
-
-<strong>使用方法：</strong>
-
-每个模板左边直接看：
-“参考谁、原帖在哪、为什么值得学”。
-
-右边是：
-JovaAI 可以直接改写使用的模板。
-
-</div>
-
-
-
-<!-- TEMPLATE 1 -->
-
-<h3>
-模板 1｜新品类教育
-</h3>
-
-<div class="grid grid2">
-
-
-<div class="template-source">
-
-<h4>
-参考：Ema / Relevance AI
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Ema｜Universal AI Employee
-</div>
-
-<p class="small muted">
-核心借鉴：
-先教育未来工作方式，
-再介绍自己的产品。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_ema-universal-ai-employee-to-boost-enterprise-activity-7173710469361188866-Gc9V">
-Ema LinkedIn原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Relevance AI｜Anatomy of an AI Agent
-</div>
-
-<p class="small muted">
-核心借鉴：
-让市场先理解 Agent 这个新角色。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_the-anatomy-of-an-ai-agent-activity-7163025477329240065-DnYB">
-Relevance AI原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">AI agents are not just tools.
-
-Tools wait for instructions.
-
-Teammates understand a role,
-use tools,
-and complete work.
-
-The future company will have:
-
-Humans + AI teammates.
-
-And both will work inside the same workflows.</div>
-
-</div>
-
-</div>
-
-
-
-<!-- TEMPLATE 2 -->
-
-<h3>
-模板 2｜AI员工 / 岗位介绍
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：11x / Ema / Relevance AI
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-11x｜Alice
-</div>
-
-<p class="small muted">
-核心借鉴：
-Agent 不用技术名称，
-直接给一个 SDR 岗位。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.11x.ai/worker/alice">
-Alice官方页 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Ema｜AI Recruiter
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_recruiting-is-one-of-any-enterprises-most-activity-7378822864235577345-0_z3">
-Ema原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Relevance AI｜BDR Agent
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_the-relevance-ai-bdr-agent-activity-7162960153292554240-sq-0">
-Relevance AI原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">Meet your new AI Research Teammate.
-
-Jova Researcher helps your team:
-
-✓ Monitor competitors
-✓ Research markets
-✓ Compare products
-✓ Turn information into insights
-
-Your team focuses on the decision.
-
-Jova handles the research.</div>
-
-</div>
-
-</div>
-
-
-
-<!-- TEMPLATE 3 -->
-
-<h3>
-模板 3｜任务执行 Demo
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：Cognition / CrewAI
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Cognition｜Introducing Devin
-</div>
-
-<p class="small muted">
-核心借鉴：
-不要讲“AI能做什么”，
-直接展示它完成完整任务。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.cognition.ai/blog/introducing-devin">
-Devin发布 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-CrewAI｜AI Agent in Production
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/crewai-inc_ai-agent-in-production-insights-from-the-activity-7274855161443848193-sxhr">
-CrewAI原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">We gave an AI team one task:
-
-“Analyze 10 competitors and build a market report.”
-
-Here’s what happened:
-
-Researcher
-→ collected the information
-
-Analyst
-→ compared the companies
-
-Strategist
-→ identified the patterns
-
-Writer
-→ produced the report
-
-One task.
-A team of AI employees.
-A finished result.</div>
-
-</div>
-
-</div>
-
-
-
-<!-- TEMPLATE 4 -->
-
-<h3>
-模板 4｜客户案例 / ROI
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：11x / Relevance AI / Maven AGI
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-11x｜0 → 40 Opportunities
-</div>
-
-<p class="small muted">
-核心借鉴：
-结果放标题，
-把 Agent 和业务指标直接绑定。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/11x-ai_from-0-to-40-opportunities-generated-by-alice-activity-7174415154275610624-TWlc">
-11x原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Relevance AI｜SafetyCulture
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_were-very-excited-to-finally-share-safetycultures-activity-7221264696962691072-iwUn">
-SafetyCulture案例 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Maven AGI｜Resources
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.mavenagi.com/resources">
-客户 / 报告中心 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">How [Company] changed its research workflow with JovaAI.
-
+<pre>
 Before:
+Competitor research took the team 4–5 days.
 
-The team spent [X] hours
-collecting information manually.
-
-With JovaAI:
-
-AI teammates collected,
-compared and structured the data.
+With Jova:
+The AI Research Team collected sources,
+compared competitors,
+and delivered a structured brief.
 
 After:
+Same workflow completed in hours.
 
-The human team focused on
-insights and decisions.
-
-Result:
-
-[Insert real, verified metric.]</div>
-
+The point isn't faster search.
+It's faster decisions.
+</pre>
 </div>
 
-</div>
-
-
-
-<!-- TEMPLATE 5 -->
-
-<h3>
-模板 5｜Founder / 行业观点
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：Sierra / 11x
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Sierra｜Introducing Sierra
-</div>
-
-<p class="small muted">
-Founder 不只是转公司新闻，
-而是解释：
-为什么这个市场正在发生变化。
+<h3>Template 04｜Founder POV</h3>
+<div class="card">
+<p><strong>参考：</strong>
+<a target="_blank" href="https://www.linkedin.com/posts/brettaylor_the-agent-development-life-cycle-activity-7203536476897243137-r56s">Sierra</a>
 </p>
+<pre>
+AI teammates change one assumption about software:
 
-<a class="linkbtn"
-target="_blank"
-href="https://sierra.ai/blog/introducing-sierra">
-Sierra发布 ↗
-</a>
+Users no longer have to operate every step themselves.
 
+The next generation of enterprise software
+will increasingly own outcomes, not just clicks.
+
+The question is no longer:
+"What can AI answer?"
+
+It's:
+"What work can AI responsibly own?"
+</pre>
 </div>
 
-
-<div class="evidence">
-
-<div class="evidence-title">
-11x Founder Launch
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/hasansukkar_today-we-are-launching-11xai-11x-activity-7095779076992348161-__0z">
-Founder原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">The biggest change in enterprise AI
-is not a better chatbot.
-
-It is a new type of teammate.
-
-Software gave people tools.
-
-AI teammates can take responsibility
-for workflows.
-
-The next organization
-will not be human or AI.
-
-It will be human + AI.</div>
-
-</div>
-
-</div>
-
-
-
-<!-- TEMPLATE 6 -->
-
-<h3>
-模板 6｜Enterprise Trust / 可控性
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：Maisa / Sierra / Decagon
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Maisa｜Trusted Digital Workers
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://maisa.ai/">
-Maisa官方定位 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Decagon｜Not all AI agents are created equal
-</div>
-
-<p class="small muted">
-核心借鉴：
-主动定义“好的企业 Agent 应该满足什么标准”。
+<h3>Template 05｜Trust Content</h3>
+<div class="card">
+<p><strong>参考：</strong>
+<a target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_breaking-the-black-box-how-maisa-ai-ensures-activity-7302758060559638528-dOQv">Maisa</a>
 </p>
+<pre>
+AI research is only useful when you can trust the evidence.
 
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/decagon-ai_not-all-ai-agents-for-cx-are-created-equal-activity-7346206637478551552-ecj-">
-Decagon原帖 ↗
-</a>
-
+For every Jova research workflow:
+→ Sources stay visible
+→ Evidence can be traced
+→ Humans can review critical steps
+→ Final conclusions remain auditable
+</pre>
 </div>
 
+<h3>推荐内容引擎</h3>
+<div class="grid3">
+<div class="card">
+<h4>Attention</h4>
+<p>Meet Jova Researcher<br>Founder POV<br>Big Demo</p>
+</div>
+<div class="card">
+<h4>Understanding</h4>
+<p>Workflow Breakdown<br>Use Case Series<br>Industry Education</p>
+</div>
+<div class="card">
+<h4>Trust + Conversion</h4>
+<p>Customer Result<br>Evidence / Governance<br>Reports / Benchmarks</p>
+</div>
 </div>
 
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">Enterprises should not have to choose
-between powerful AI and controllable AI.
-
-An AI teammate should show:
-
-• What it did
-• Which tools it used
-• Where the information came from
-• When a human needs to review
-
-Trust is not a feature added later.
-
-It is part of the workflow.</div>
-
+<div class="insight">
+<strong>JovaAI 最终应该复制的不是某一家竞品的发帖语气，而是它们共同的运营机制：</strong><br>
+① 角色化，让用户迅速记住；② 任务化，让能力可以被看见；③ 结果化，让企业相信价值；
+④ 栏目化，让 LinkedIn 从“偶尔发布新闻”变成长期增长渠道。
 </div>
-
 </div>
-
-
-
-<!-- TEMPLATE 7 -->
-
-<h3>
-模板 7｜AI 员工的一天
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：Lindy / Ema
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Lindy｜AI Agent Use Cases
-</div>
-
-<p class="small muted">
-把平台拆成日常任务，
-用户很容易在其中找到自己的工作。
-</p>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.lindy.ai/blog/ai-agent-use-cases">
-Lindy Use Cases ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Ema｜AI Recruiter
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_recruiting-is-one-of-any-enterprises-most-activity-7378822864235577345-0_z3">
-Ema原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">A day in the life of an AI Researcher.
-
-09:00
-Monitors new market signals
-
-10:30
-Compares competitor updates
-
-13:00
-Reviews product positioning
-
-15:30
-Summarizes findings
-
-17:00
-Delivers a structured report
-
-The goal isn't to replace a research team.
-
-It's to remove the repetitive work
-around the team.</div>
-
-</div>
-
-</div>
-
-
-
-<!-- TEMPLATE 8 -->
-
-<h3>
-模板 8｜产品升级 / 新功能
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：Ema / Cognition / Lindy
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Ema｜AI Employee Builder
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/ema-unlimited_meet-emas-ai-employee-builder-activity-7381364940932259841-AGss">
-Ema原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Cognition｜Devin Desktop
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/cognition-ai-labs_introducing-devin-desktop-the-next-generation-activity-7467658241997639680-w5K2">
-Cognition原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Lindy｜Product Update
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/lindyai_just-launched-lindys-april-2025-update-activity-7318697935385378817-hQDa">
-Lindy原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">Your AI teammates can now do more.
-
-Today we’re introducing [Feature].
-
-Instead of explaining the feature first,
-show the new work it unlocks.
-
-Before:
-[Old workflow]
-
-Now:
-[AI teammate workflow]
-
-Result:
-[What users can achieve faster / better]</div>
-
-</div>
-
-</div>
-
-
-
-<!-- TEMPLATE 9 -->
-
-<h3>
-模板 9｜行业报告 / Thought Leadership
-</h3>
-
-<div class="grid grid2">
-
-<div class="template-source">
-
-<h4>
-参考：CrewAI / Maven / Relevance AI
-</h4>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-CrewAI｜AI Agent in Production
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/crewai-inc_ai-agent-in-production-insights-from-the-activity-7274855161443848193-sxhr">
-CrewAI原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Maven AGI｜CX Report
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/mavenagi_a-new-maven-agi-report-drawing-on-more-than-activity-7483573851801427968-nh2B">
-Maven原帖 ↗
-</a>
-
-</div>
-
-
-<div class="evidence">
-
-<div class="evidence-title">
-Relevance AI｜What's Next for AI Agents
-</div>
-
-<a class="linkbtn"
-target="_blank"
-href="https://www.linkedin.com/posts/relevanceai_whats-next-for-ai-agents-whats-coming-activity-7275308673071992832-4bXB">
-Relevance AI原帖 ↗
-</a>
-
-</div>
-
-</div>
-
-
-<div>
-
-<h4>
-JovaAI 仿写模板
-</h4>
-
-<div class="template">What happens when AI teammates
-move from demos into real companies?
-
-We analyzed:
-
-• Which roles adopt AI first
-• Which tasks companies delegate
-• Where human review remains critical
-• What prevents teams from scaling agents
-
-Introducing:
-
-The State of AI Workforce 2026.</div>
-
-</div>
-
-</div>
-
-
-
-<div class="footer-note">
-
-LinkedIn 帖子可能因为登录状态、地区或平台权限限制访问。
-
-因此模板库优先提供 LinkedIn 原帖，
-同时在前文保留官方 Blog、产品页或资源中心作为替代验证入口。
-
-</div>
-
 </section>
 
-
-
-<!-- FINAL -->
-
-<section class="page">
-
-<div class="eyebrow">
-09 FINAL RECOMMENDATION
-</div>
-
-<h2>
-老板最后只需要记住这四组竞品
-</h2>
-
-
-<div class="grid grid2">
-
-
-<div class="card blue">
-
-<h4>
-1｜Relevance AI + Ema
-</h4>
-
-<p>
-解决：
-<strong>JovaAI 到底应该讲什么品牌故事。</strong>
-</p>
-
-<p>
-AI Employee → AI Team → AI Workforce。
-</p>
-
-</div>
-
-
-<div class="card blue">
-
-<h4>
-2｜Cognition + 11x
-</h4>
-
-<p>
-解决：
-<strong>LinkedIn 帖子应该怎么发。</strong>
-</p>
-
-<p>
-岗位命名 + 真实任务 Demo + 结果。
-</p>
-
-</div>
-
-
-<div class="card blue">
-
-<h4>
-3｜Sierra + Maisa
-</h4>
-
-<p>
-解决：
-<strong>企业为什么敢买。</strong>
-</p>
-
-<p>
-信任、权限、治理、流程、企业风险。
-</p>
-
-</div>
-
-
-<div class="card blue">
-
-<h4>
-4｜Decagon + Maven
-</h4>
-
-<p>
-解决：
-<strong>产品发布以后发什么。</strong>
-</p>
-
-<p>
-客户案例、ROI、行业结果和生态。
-</p>
-
-</div>
-
-
-</div>
-
-
-
-<h3>
-JovaAI 最应该避免的 5 种帖子
-</h3>
-
+<section>
+<div class="container">
+<h2>15｜30 条 LinkedIn 原帖索引</h2>
+<p class="lead">以下均为本报告三阶段核心证据；官网、博客和媒体文章不替代这些 LinkedIn 链接。</p>
 
 <table>
+<tr><th>公司</th><th>前期</th><th>中期</th><th>后期</th></tr>
 
-<tr>
-<th>01</th>
-<td>
-只发功能清单，不发真实任务。
-</td>
-</tr>
+<tr><td>Ema</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/ema-unlimited_ema-universal-ai-employee-to-boost-enterprise-activity-7173710469361188866-Gc9V">Universal AI Employee</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/ema-unlimited_ema-a-universal-ai-employee-emerges-from-activity-7170849181455097856-Ivaq">TechCrunch / $25M</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/surojitchatterjee_ema-unlimiteds-ai-employees-have-achieved-activity-7295834156486340609-seJm">GWE / AI Employee Builder</a></td></tr>
 
-<tr>
-<th>02</th>
-<td>
-第一屏充满 Multi-Agent、LLM、Tool Calling。
-</td>
-</tr>
+<tr><td>11x</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/hasansukkar_today-we-are-launching-11xai-11x-activity-7095779076992348161-__0z">Founder Launch</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/11x-ai_quick-update-from-11x-today-were-thrilled-activity-7261784619891515393-sA_s">Series B</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/11x-ai_from-0-to-40-opportunities-generated-by-alice-activity-7174415154275610624-TWlc">Alice Result</a></td></tr>
 
-<tr>
-<th>03</th>
-<td>
-产品已经发布半年，账号仍然每天只讲“我们是什么”。
-</td>
-</tr>
+<tr><td>Cognition</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_we-are-an-applied-ai-lab-focused-on-reasoning-activity-7173325502181543936-9eN5">Introducing Devin</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_devin-is-generally-available-today-just-activity-7272310795651231746-DqUb">General Availability</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/cognition-ai-labs_devin-fixes-10000-hours-of-technical-debt-activity-7317612292576104450-_vZG">10,000 Hours</a></td></tr>
 
-<tr>
-<th>04</th>
-<td>
-LinkedIn、公众号、小红书、知乎全部复制同一套内容。
-</td>
-</tr>
+<tr><td>Relevance AI</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/relevanceai_relevance-ai-the-home-of-your-ai-workforce-activity-7140507318156242947-3i7X">AI Workforce</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/relevanceai_recruit-bosh-your-ai-bdr-agent-activity-7189444084971778048-yaWa">Bosh AI BDR</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/relevanceai_were-very-excited-to-finally-share-safetycultures-activity-7221264696962691072-iwUn">SafetyCulture</a></td></tr>
 
-<tr>
-<th>05</th>
-<td>
-为了显得数据完整，填写无法核验的帖子总量、ROI 或客户指标。
-</td>
-</tr>
+<tr><td>CrewAI</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/crewai-inc_crew-ai-the-leading-multi-agent-platform-activity-7256817763329998848-ijtZ">Multi-Agent Platform</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/crewai-inc_crewai-building-the-agentic-future-together-activity-7258116551608840192-70a_">Agentic Future</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/crewai-inc_ai-agent-in-production-insights-from-the-activity-7274855161443848193-sxhr">Agents in Production</a></td></tr>
 
+<tr><td>Sierra</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/brettaylor_meet-sierra-the-conversational-ai-platform-activity-7163124651538268160-0oWj">Meet Sierra</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/brettaylor_the-agent-development-life-cycle-activity-7203536476897243137-r56s">Agent Development Life Cycle</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/brettaylor_today-sierra-is-releasing-ghostwriter-our-activity-7442624473176080385-tqi6">Ghostwriter</a></td></tr>
+
+<tr><td>Decagon</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/decagon-ai_decagons-guide-to-generative-ai-agents-activity-7239294017354526721-LVTS">AI Agent Guide</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/decagon-ai_were-excited-to-share-the-ai-agent-engine-activity-7266867966284050432-Oft9">AI Agent Engine</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/decagon-ai_decagon-the-ai-concierge-for-every-customer-activity-7422354252926345216-Hz7X">AI Concierge</a></td></tr>
+
+<tr><td>Maisa</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_breaking-the-black-box-how-maisa-ai-ensures-activity-7302758060559638528-dOQv">Breaking the Black Box</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_enterpriseai-digitaltransformation-agenticai-activity-7366730764069113858-qgMl">Enterprise AI Milestone</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/maisa-agentic-process-automation_are-ai-agents-ready-for-the-banking-financial-activity-7340703382644363264-AuLi">BFSI</a></td></tr>
+
+<tr><td>Lindy</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/lindyai_excited-to-announce-lindyai-the-ai-assistant-activity-7044339101784801280-X1Pj">Announcing Lindy</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/lindyai_lindyai-aiagents-automation-activity-7358180923214868481-OSGO">AI Employee Positioning</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/lindyai_just-launched-lindys-april-2025-update-activity-7318697935385378817-hQDa">April Update</a></td></tr>
+
+<tr><td>Maven AGI</td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/jcorbin01_proud-to-announce-the-launch-of-maven-agis-activity-7265003642053615618-FR1L">Founder Launch</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/mavenagi_mavenagi-activity-7237496795646361604-mw8Q">Enterprise Outcome</a></td>
+<td><a target="_blank" href="https://www.linkedin.com/posts/mavenagi_2025-was-loud-ai-hype-everywhere-bold-activity-7411864010154799104-YjgV">2025 Customer Impact</a></td></tr>
 </table>
 
-
-
-<div class="quote">
-
-最终应该让海外用户形成一句非常简单的认知：
-
-<br><br>
-
-<strong>
-JovaAI 不是让企业“和 AI 聊天”，
-而是让企业拥有一支真正能够完成工作的 AI 团队。
-</strong>
-
+<div class="note" style="margin-top:22px">
+部分 LinkedIn 页面会因登录状态、地区或页面更新而限制完整正文展示。报告因此将“链接本身”和公开搜索可验证的信息作为证据边界；无法稳定确认的视觉格式、精确发布日期或互动数据，不做推测。
 </div>
-
-
-
-<div class="footer-note">
-
-数据说明：
-
-LinkedIn 粉丝数属于动态数据，
-按 2026 年 7 月公开页面 / 公开搜索快照整理，
-正式对外汇报前建议再次核验。
-
-LinkedIn 历史累计帖子数和近 90 天精确发帖数量，
-如果不能通过登录后的 Posts 分页完整统计，
-本报告不使用搜索结果数量代替真实统计。
-
-国内平台未确认官方身份的账号，
-不计为企业正式运营阵地。
-
 </div>
-
 </section>
 
-
+<footer>
+<div class="container">
+JovaAI Competitive Social Intelligence · LinkedIn-focused edition<br>
+研究主题：账号运营、阶段内容变化、代表帖子、可复制营销结构。
 </div>
+</footer>
 
 </body>
 </html>
